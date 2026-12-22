@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 const lines = [
   'I am Mahalakshmi K — a multidisciplinary professional working across data analytics, AI and RPA automation, and UI/UX and creative design.',
   'My base is computer science. I hold a B.Sc. in Computer Science and a PGDCA, and I added focused training in UI/UX and graphic design.',
-  'I started at Catnip Infotech as a Project Coordinator trainee. For 3 months I prepared project documents, gathered client requirements and coordinated with developers. Then I moved into AI development, where I work now.',
+  'My role at Catnip Infotech is AI Developer, and I work at the client place. In my first 3 months I also handled project coordination: I prepared project documents, gathered client requirements and coordinated with developers. After that I moved fully into AI development, where I work now.',
   'I am working toward data analytics roles. I clean data with Python and Pandas, query with SQL and PostgreSQL, and build dashboards in Power BI.',
   'I like problems that need both logic and design.',
 ]

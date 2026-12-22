@@ -377,16 +377,7 @@ export const experienceList = [
     field: 'AI & RPA Automation',
     tone: 'cobalt',
     summary:
-      'I build AI and RPA automation flows. I work with IBM RPA, Python, OCR and PDF extraction on billing, hiring and salary processes.',
-  },
-  {
-    role: 'Project Coordinator — Trainee',
-    period: '3 months',
-    company: 'Catnip Infotech Pvt. Ltd.',
-    field: 'Project Coordination',
-    tone: 'lilac',
-    summary:
-      'My first role at Catnip. I prepared project documents and everything around them, connected with the client, gathered requirements and worked with the developers. After 3 months I moved into AI development.',
+      'I work at the client place. I build AI and RPA automation flows with IBM RPA, Python, OCR and PDF extraction on billing, hiring and salary processes. In my first 3 months I also handled project coordination: project documents, client requirements and follow-up with the developers.',
   },
   {
     role: 'UI/UX Designer Intern',

@@ -125,9 +125,10 @@ export default function Expertise() {
               <span className="eyebrow eyebrow-lilac">Also — project work</span>
               <h3 className="display expertise-title">Project Coordination</h3>
               <p className="expertise-text">
-                I kept projects moving before I wrote code. My first 3 months at Catnip Infotech were as a Project
-                Coordinator trainee. I prepared project documents, connected with clients, gathered requirements and
-                worked with the developers to close the gaps. Then I moved into AI development.
+                My role at Catnip Infotech is AI Developer, and I work at the client place. In my first 3 months I
+                also handled project coordination. I prepared project documents, connected with the client,
+                gathered requirements and worked with the developers to close the gaps. After that I moved fully
+                into AI development.
               </p>
               <ul className="chip-row" aria-label="Coordination skills">
                 {['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'].map(
