@@ -51,8 +51,11 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-top">
           <span className="eyebrow eyebrow-lime">Portfolio — 2026</span>
-          <span className="hero-name-small">Mahalakshmi K</span>
         </div>
+
+        <p className="hero-name-big display">
+          Mahalakshmi K<span className="logo-dot" aria-hidden="true">.</span>
+        </p>
 
         <h1 className="hero-title display" aria-label="Turning Data into Insights, Ideas into Design, and Processes into Automation.">
           <span className="hero-line">
@@ -96,7 +99,6 @@ export default function Hero() {
 
         <div className="hero-bottom">
           <div className="hero-id">
-            <p className="hero-name display">Mahalakshmi K</p>
             <p className="hero-role">Multidisciplinary Professional — Analytics, Automation &amp; Design.</p>
             <p className="hero-status">
               <span className="status-dot" aria-hidden="true" />

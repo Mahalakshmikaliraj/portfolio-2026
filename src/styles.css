@@ -590,6 +590,30 @@ html.cursor-on * {
   color: var(--muted);
 }
 
+.hero-name-big {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--ink);
+  animation: nameIn 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.hero-name-big .logo-dot {
+  color: var(--accent-2);
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero-title {
   font-size: clamp(2.15rem, 5.4vw, 5.2rem);
   margin: 0;
@@ -2771,6 +2795,10 @@ main,
 
   .hero-title {
     font-size: clamp(1.95rem, 9vw, 3rem);
+  }
+
+  .hero-name-big {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
   }
 
   .hero-cta {
