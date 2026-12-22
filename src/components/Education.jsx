@@ -37,7 +37,7 @@ function TrophyIcon() {
       <path d="M7 4.6H4v.9A3 3 0 0 0 7 8.5M17 4.6h3v.9a3 3 0 0 1-3 3" fill="none" stroke="currentColor" strokeWidth="1.6" />
       <path d="M12 12.2v3.6M9.2 18.6h5.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <rect x="7.6" y="18" width="8.8" height="2.6" rx="1.1" />
-      <path d="m12 5 .6 1.3 1.4.2-1 .9.3 1.4-1.3-.7-1.3.7.3-1.4-1-.9 1.4-.2L12 5Z" fill="var(--accent-2)" />
+      <path d="m12 5 .6 1.3 1.4.2-1 .9.3 1.4-1.3-.7-1.3.7.3-1.4-1-.9 1.4-.2L12 5Z" fill="#fff8e3" />
     </svg>
   )
 }
@@ -48,7 +48,7 @@ function SealIcon() {
       <circle cx="12" cy="9" r="5.6" />
       <path
         d="m12 6.5.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.6.9.3-1.9L9.3 8.5l1.9-.3.8-1.7Z"
-        fill="var(--tone-ink, #111111)"
+        fill="#3a2a08"
       />
       <path d="M8.6 13.7 7.2 21l4.8-2.5L16.8 21l-1.4-7.3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
@@ -57,7 +57,7 @@ function SealIcon() {
 
 function CertCard({ item, i }) {
   return (
-    <div className={`cert-card tone-${item.tone}`} data-reveal="up" style={{ '--cert-i': i }}>
+    <div className="cert-card" data-reveal="up" style={{ '--cert-i': i }}>
       <div className="cert-inner">
         <span className="cert-seal" aria-hidden="true">
           <SealIcon />
