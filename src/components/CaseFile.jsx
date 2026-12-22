@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { projects } from '../data/projects.js'
 import BgvConsole from './BgvConsole.jsx'
 
@@ -96,7 +97,7 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
     }
   }, [onClose, onPrev, onNext])
 
-  return (
+  return createPortal(
     <div className={`casefile tone-${p.tone}`} role="dialog" aria-modal="true" aria-labelledby="casefile-title">
       <div className="casefile-inner">
         <div className="casefile-bar">
@@ -138,8 +139,11 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
             </p>
 
             <div className="casefile-nav">
+              <button type="button" className="btn btn-ghost btn-dark" onClick={onClose}>
+                ← Back to all
+              </button>
               <button type="button" className="btn btn-ghost btn-dark" onClick={onPrev}>
-                ← Previous
+                Previous
               </button>
               <button type="button" className="btn btn-primary btn-dark" onClick={onNext}>
                 Next →
@@ -164,6 +168,7 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

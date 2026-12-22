@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { toolkit, projects } from '../data/projects.js'
 
 export default function ToolDialog({ index, onClose, onPrev, onNext }) {
@@ -49,7 +50,7 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
     }
   }, [onClose, onPrev, onNext])
 
-  return (
+  return createPortal(
     <div className={`casefile tooldlg tone-${tool.tone}`} role="dialog" aria-modal="true" aria-labelledby="tool-title">
       <div className="casefile-inner">
         <div className="casefile-bar">
@@ -98,8 +99,11 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
             </p>
 
             <div className="casefile-nav">
+              <button type="button" className="btn btn-ghost btn-dark" onClick={onClose}>
+                ← Back to all
+              </button>
               <button type="button" className="btn btn-ghost btn-dark" onClick={onPrev}>
-                ← Previous
+                Previous
               </button>
               <button type="button" className="btn btn-primary btn-dark" onClick={onNext}>
                 Next →
@@ -127,6 +131,7 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
