@@ -8,36 +8,90 @@ const cards = [
     value: EMAIL,
     href: `mailto:${EMAIL}`,
     external: false,
+    tone: 'cobalt',
+    icon: 'mail',
   },
   {
     label: 'LinkedIn',
     value: 'linkedin.com/in/mahalakshmi-k',
     href: 'https://linkedin.com/in/mahalakshmi-k',
     external: true,
+    tone: 'lilac',
+    icon: 'linkedin',
   },
   {
     label: 'Behance',
     value: 'behance.net/mahasri1',
     href: 'https://behance.net/mahasri1',
     external: true,
+    tone: 'orange',
+    icon: 'behance',
   },
 ]
 
-function Postmark() {
+function SignalRings() {
   return (
-    <svg className="postmark" viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <path id="pm-ring" d="M60 14a46 46 0 1 1 0 92a46 46 0 1 1 0-92" />
-      </defs>
-      <circle className="pm-ring-line" cx="60" cy="60" r="58" />
-      <circle className="pm-ring-line" cx="60" cy="60" r="30" />
-      <text className="pm-text">
-        <textPath href="#pm-ring" startOffset="0">
-          MAHALAKSHMI K · PORTFOLIO 2026 · OPEN TO WORK ·
-        </textPath>
-      </text>
-      <text className="pm-core" x="60" y="64" textAnchor="middle">
-        2026
+    <div className="signal" aria-hidden="true">
+      <span className="signal-ring signal-ring-a" />
+      <span className="signal-ring signal-ring-b" />
+      <span className="signal-ring signal-ring-c" />
+      <span className="signal-core">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5.5" width="18" height="13" rx="2.6" />
+          <path d="m4.2 7.5 7.8 5.8 7.8-5.8" />
+        </svg>
+      </span>
+    </div>
+  )
+}
+
+function CardIcon({ type }) {
+  if (type === 'mail') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="m4.2 7.5 7.8 5.8 7.8-5.8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
+  if (type === 'linkedin') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <text
+          x="12"
+          y="16.4"
+          textAnchor="middle"
+          fontSize="10.5"
+          fontWeight="800"
+          fontFamily="Geist, system-ui, sans-serif"
+          fill="currentColor"
+          letterSpacing="-0.3"
+        >
+          in
+        </text>
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <text
+        x="12"
+        y="16.2"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="800"
+        fontFamily="Geist, system-ui, sans-serif"
+        fill="currentColor"
+        letterSpacing="-0.4"
+      >
+        Bē
       </text>
     </svg>
   )
@@ -94,34 +148,19 @@ export default function Contact() {
           Open to Data Analytics roles. Currently an AI Developer at Catnip Infotech.
         </p>
 
-        <div className="postcard" data-reveal="up">
-          <div className="postcard-head">
-            <span className="postcard-kicker">Postcard — drop me a line</span>
-            <span className="postcard-stamp" aria-hidden="true">
-              <span className="stamp-inner">
-                <span className="stamp-mark display">
-                  M<span className="stamp-dot">.</span>
-                </span>
-                <span className="stamp-year">2026</span>
-              </span>
-              <Postmark />
-            </span>
-          </div>
-
-          <a className="postcard-mail" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-
-          <div className="postcard-actions">
-            <button type="button" className={`postcard-copy${copied ? ' is-done' : ''}`} onClick={copyEmail}>
-              {copied ? 'Copied ✓' : 'Copy email'}
-            </button>
-            <span className="postcard-hint">or tap the address to open your mail app</span>
-          </div>
-
-          <div className="postcard-foot">
-            <span>To: recruiters &amp; teams</span>
-            <span>From: Mahalakshmi K</span>
+        <div className="contact-stage" data-reveal="up">
+          <SignalRings />
+          <div className="contact-main">
+            <span className="contact-kicker">Send me a message</span>
+            <a className="contact-mail" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+            <div className="contact-actions">
+              <button type="button" className={`contact-copy${copied ? ' is-done' : ''}`} onClick={copyEmail}>
+                {copied ? 'Copied ✓' : 'Copy email'}
+              </button>
+              <span className="contact-hint">or tap the address to open your mail app</span>
+            </div>
           </div>
         </div>
 
@@ -129,13 +168,18 @@ export default function Contact() {
           {cards.map((c) => (
             <a
               key={c.label}
-              className="contact-card"
+              className={`contact-card tone-${c.tone}`}
               href={c.href}
               {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
               data-reveal="up"
             >
-              <span className="contact-card-label">{c.label}</span>
-              <span className="contact-card-value">{c.value}</span>
+              <span className="contact-card-icon" aria-hidden="true">
+                <CardIcon type={c.icon} />
+              </span>
+              <span className="contact-card-body">
+                <span className="contact-card-label">{c.label}</span>
+                <span className="contact-card-value">{c.value}</span>
+              </span>
               <span className="contact-card-arrow" aria-hidden="true">
                 {c.external ? '↗' : '→'}
               </span>
