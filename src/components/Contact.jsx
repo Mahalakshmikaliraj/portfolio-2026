@@ -1,8 +1,12 @@
+import { useEffect, useRef, useState } from 'react'
+
+const EMAIL = 'mahalakshmikaliraj6@gmail.com'
+
 const cards = [
   {
     label: 'Email',
-    value: 'mahalakshmikaliraj6@gmail.com',
-    href: 'mailto:mahalakshmikaliraj6@gmail.com',
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
     external: false,
   },
   {
@@ -19,7 +23,62 @@ const cards = [
   },
 ]
 
+function Postmark() {
+  return (
+    <svg className="postmark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <path id="pm-ring" d="M60 14a46 46 0 1 1 0 92a46 46 0 1 1 0-92" />
+      </defs>
+      <circle className="pm-ring-line" cx="60" cy="60" r="58" />
+      <circle className="pm-ring-line" cx="60" cy="60" r="30" />
+      <text className="pm-text">
+        <textPath href="#pm-ring" startOffset="0">
+          MAHALAKSHMI K · PORTFOLIO 2026 · OPEN TO WORK ·
+        </textPath>
+      </text>
+      <text className="pm-core" x="60" y="64" textAnchor="middle">
+        2026
+      </text>
+    </svg>
+  )
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch (e) {
+    try {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      const ok = document.execCommand('copy')
+      document.body.removeChild(ta)
+      return ok
+    } catch (e2) {
+      return false
+    }
+  }
+}
+
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef(null)
+
+  useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  const copyEmail = async () => {
+    const ok = await copyToClipboard(EMAIL)
+    if (!ok) return
+    setCopied(true)
+    clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 1600)
+  }
+
   return (
     <section className="section contact" id="contact">
       <div className="section-inner">
@@ -34,9 +93,38 @@ export default function Contact() {
         <p className="contact-note" data-reveal="up">
           Open to Data Analytics roles. Currently an AI Developer at Catnip Infotech.
         </p>
-        <a className="contact-mail" href="mailto:mahalakshmikaliraj6@gmail.com" data-reveal="up">
-          mahalakshmikaliraj6@gmail.com
-        </a>
+
+        <div className="postcard" data-reveal="up">
+          <div className="postcard-head">
+            <span className="postcard-kicker">Postcard — drop me a line</span>
+            <span className="postcard-stamp" aria-hidden="true">
+              <span className="stamp-inner">
+                <span className="stamp-mark display">
+                  M<span className="stamp-dot">.</span>
+                </span>
+                <span className="stamp-year">2026</span>
+              </span>
+              <Postmark />
+            </span>
+          </div>
+
+          <a className="postcard-mail" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+
+          <div className="postcard-actions">
+            <button type="button" className={`postcard-copy${copied ? ' is-done' : ''}`} onClick={copyEmail}>
+              {copied ? 'Copied ✓' : 'Copy email'}
+            </button>
+            <span className="postcard-hint">or tap the address to open your mail app</span>
+          </div>
+
+          <div className="postcard-foot">
+            <span>To: recruiters &amp; teams</span>
+            <span>From: Mahalakshmi K</span>
+          </div>
+        </div>
+
         <div className="contact-cards">
           {cards.map((c) => (
             <a
