@@ -59,10 +59,10 @@ export default function About() {
     }
     let n = 0
     const id = setInterval(() => {
-      n = Math.min(total, n + 3)
+      n = Math.min(total, n + 1)
       setShown(n)
       if (n >= total) clearInterval(id)
-    }, 18)
+    }, 20)
     return () => clearInterval(id)
   }, [inView, total])
 
