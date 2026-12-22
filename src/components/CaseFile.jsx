@@ -1,0 +1,143 @@
+import { useEffect, useRef } from 'react'
+import { projects } from '../data/projects.js'
+import BgvConsole from './BgvConsole.jsx'
+
+function FlowVisual() {
+  return (
+    <svg viewBox="0 0 420 300" aria-hidden="true">
+      <rect x="20" y="24" width="150" height="56" rx="10" className="v-box" />
+      <text x="95" y="57" textAnchor="middle" className="v-label">
+        Read file
+      </text>
+      <line x1="170" y1="52" x2="250" y2="52" className="v-line" />
+      <rect x="250" y="24" width="150" height="56" rx="10" className="v-box v-accent" />
+      <text x="325" y="57" textAnchor="middle" className="v-label v-label-inv">
+        Extract data
+      </text>
+      <line x1="325" y1="80" x2="325" y2="170" className="v-line" />
+      <rect x="250" y="170" width="150" height="56" rx="10" className="v-box v-accent" />
+      <text x="325" y="203" textAnchor="middle" className="v-label v-label-inv">
+        Update record
+      </text>
+      <line x1="250" y1="198" x2="170" y2="198" className="v-line" />
+      <rect x="20" y="170" width="150" height="56" rx="10" className="v-box" />
+      <text x="95" y="203" textAnchor="middle" className="v-label">
+        Validate rules
+      </text>
+      <text x="20" y="280" className="v-small">
+        PROCESS PLACEHOLDER — NOT A REAL SCREENSHOT
+      </text>
+    </svg>
+  )
+}
+
+function PosterVisual({ mark }) {
+  return (
+    <div className="poster-frame" aria-hidden="true">
+      <span className="poster-tag">Visual coming soon</span>
+      <span className="poster-mark display">{mark}</span>
+      <span className="poster-ribbon">Placeholder</span>
+    </div>
+  )
+}
+
+const notes = {
+  flow: 'Process placeholder — replace with a real project image.',
+  console:
+    'Sample visual — the console layout is redrawn from the real tool. All names and numbers are fake, not client data.',
+  'console-compact':
+    'Sample visual — dashboard redrawn from the real tool. All names and numbers are fake, not client data.',
+  poster: 'Poster placeholder — replace with real project artwork.',
+}
+
+export default function CaseFile({ project: p, index, onClose, onPrev, onNext }) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    if (closeRef.current) closeRef.current.focus()
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') onNext()
+      else if (e.key === 'ArrowLeft') onPrev()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [onClose, onPrev, onNext])
+
+  return (
+    <div className={`casefile tone-${p.tone}`} role="dialog" aria-modal="true" aria-labelledby="casefile-title">
+      <div className="casefile-inner">
+        <div className="casefile-bar">
+          <span className="casefile-count">
+            Case File {p.num} / {String(projects.length).padStart(2, '0')}
+          </span>
+          <button ref={closeRef} type="button" className="casefile-close" onClick={onClose}>
+            Close ✕
+          </button>
+        </div>
+
+        <div className="casefile-grid">
+          <div className="casefile-info">
+            <span className="cat-pill">{p.catLabel}</span>
+            <h2 id="casefile-title" className="casefile-title display">
+              {p.title}
+            </h2>
+            <p className="casefile-summary">{p.summary}</p>
+
+            <div className="casefile-block">
+              <h3>Role</h3>
+              <p className="casefile-role">{p.role}</p>
+              {p.roleConfirm && <span className="role-flag">Draft role — to confirm</span>}
+            </div>
+
+            <div className="casefile-block">
+              <h3>Tools used</h3>
+              <ul className="chip-row">
+                {p.tools.map((tool) => (
+                  <li key={tool} className="chip">
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="casefile-draft">
+              Description is a draft written from the brief. Edit it in <code>src/data/projects.js</code>.
+            </p>
+
+            <div className="casefile-nav">
+              <button type="button" className="btn btn-ghost btn-dark" onClick={onPrev}>
+                ← Previous
+              </button>
+              <button type="button" className="btn btn-primary btn-dark" onClick={onNext}>
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <div className="casefile-visual">
+            <div className="visual-card">
+              <div className="visual-card-head">
+                <span>{p.catLabel} visual</span>
+                <span>{p.num}</span>
+              </div>
+              <div className="visual-frame">
+                {p.visual === 'flow' && <FlowVisual />}
+                {p.visual === 'console' && <BgvConsole variant="full" />}
+                {p.visual === 'console-compact' && <BgvConsole variant="compact" />}
+                {p.visual === 'poster' && <PosterVisual mark={p.mark} />}
+              </div>
+              <p className="visual-note">{notes[p.visual]}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

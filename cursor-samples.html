@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cursor samples — Mahalakshmi K</title>
+    <style>
+      :root {
+        --bg: #0c0d0f;
+        --surface: #15161a;
+        --ink: #f4f3ef;
+        --muted: #9b9ba6;
+        --line: rgba(255, 255, 255, 0.14);
+        --cobalt: #1f3bff;
+        --orange: #ff5c28;
+        --lilac: #c9b8ff;
+      }
+      body.light {
+        --bg: #f4f3ef;
+        --surface: #ffffff;
+        --ink: #14151a;
+        --muted: #5b5b66;
+        --line: rgba(0, 0, 0, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Geist', 'Segoe UI', system-ui, sans-serif;
+        padding: 32px clamp(20px, 5vw, 64px) 64px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .mono {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--orange);
+      }
+      h1 {
+        margin: 6px 0 0;
+        font-size: clamp(28px, 4vw, 44px);
+        letter-spacing: -0.02em;
+      }
+      .switches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .sw {
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 14px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .sw.on {
+        background: var(--cobalt);
+        border-color: var(--cobalt);
+        color: #fff;
+      }
+      .stage {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        padding: clamp(24px, 4vw, 56px);
+        min-height: 420px;
+      }
+      .stage h2 {
+        font-size: clamp(22px, 3vw, 34px);
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+      .stage p {
+        max-width: 560px;
+        color: var(--muted);
+        line-height: 1.65;
+        margin: 0 0 24px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+      .demo-link {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--orange);
+        text-underline-offset: 5px;
+      }
+      .demo-btn {
+        font: inherit;
+        font-weight: 600;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--orange);
+        color: #14151a;
+      }
+      .hint {
+        margin-top: 28px;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ---------- custom cursors ---------- */
+      body.on,
+      body.on * {
+        cursor: none !important;
+      }
+      .cur {
+        position: fixed;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        z-index: 9999;
+        display: none;
+        will-change: transform;
+        transition: opacity 0.2s ease;
+      }
+      body.on[data-cur='A'] #curA,
+      body.on[data-cur='B'] #curB,
+      body.on[data-cur='C'] #curC,
+      body.on[data-cur='D'] #curD {
+        display: block;
+      }
+
+      /* A: focus frame */
+      #curA {
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px;
+      }
+      #curA .frame {
+        position: absolute;
+        inset: 0;
+        transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      #curA .corner {
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        border: 2.5px solid var(--orange);
+        transition: border-color 0.2s ease, width 0.22s ease, height 0.22s ease;
+      }
+      #curA .tl {
+        left: 0;
+        top: 0;
+        border-right: 0;
+        border-bottom: 0;
+        border-top-left-radius: 5px;
+      }
+      #curA .tr {
+        right: 0;
+        top: 0;
+        border-left: 0;
+        border-bottom: 0;
+        border-top-right-radius: 5px;
+      }
+      #curA .bl {
+        left: 0;
+        bottom: 0;
+        border-right: 0;
+        border-top: 0;
+        border-bottom-left-radius: 5px;
+      }
+      #curA .br {
+        right: 0;
+        bottom: 0;
+        border-left: 0;
+        border-top: 0;
+        border-bottom-right-radius: 5px;
+      }
+      #curA .dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        margin: -3.5px 0 0 -3.5px;
+        border-radius: 50%;
+        background: var(--cobalt);
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      #curA.hov .frame {
+        transform: rotate(90deg) scale(0.72);
+      }
+      #curA.hov .corner {
+        border-color: var(--lilac);
+      }
+      #curA.hov .dot {
+        background: var(--orange);
+        transform: scale(1.4);
+      }
+
+      /* B: speed stretch */
+      #curB {
+        width: 42px;
+        height: 42px;
+        margin: -21px 0 0 -21px;
+      }
+      #curB .ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2.5px solid var(--cobalt);
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+      #curB .dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        margin: -4px 0 0 -4px;
+        border-radius: 50%;
+        background: var(--orange);
+        transition: opacity 0.2s ease;
+      }
+      #curB.hov .ring {
+        background: var(--lilac);
+        border-color: var(--lilac);
+      }
+      #curB.hov .dot {
+        opacity: 0;
+      }
+
+      /* C: tag cursor */
+      #curC {
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+      }
+      #curC .dot {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--orange);
+        border: 2px solid var(--bg);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s ease;
+      }
+      #curC .tag {
+        position: absolute;
+        left: 26px;
+        top: 20px;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: var(--lilac);
+        color: #14151a;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translate(-6px, -4px) scale(0.85);
+        transform-origin: 0 0;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      #curC.hov .dot {
+        transform: scale(0.65);
+      }
+      #curC.hov .tag {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* D: inverse spotlight */
+      #curD {
+        width: 56px;
+        height: 56px;
+        margin: -28px 0 0 -28px;
+        border-radius: 50%;
+        background: #fff;
+        mix-blend-mode: difference;
+        transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease;
+      }
+      #curD.hov {
+        width: 76px;
+        height: 76px;
+        margin: -38px 0 0 -38px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div>
+        <span class="eyebrow">Cursor samples</span>
+        <h1>Pick a cursor</h1>
+      </div>
+      <div class="switches">
+        <button class="sw on" data-opt="A" type="button">A · Focus frame</button>
+        <button class="sw" data-opt="B" type="button">B · Speed stretch</button>
+        <button class="sw" data-opt="C" type="button">C · Tag cursor</button>
+        <button class="sw" data-opt="D" type="button">D · Inverse spotlight</button>
+        <button class="sw" id="theme" type="button">Light / Dark</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <h2>Move the mouse here</h2>
+      <p>
+        Hover the link and the button to see the cursor change. Move fast to see how it reacts. Switch the
+        option above at any time. Use the Light / Dark button to check the cursor on both backgrounds.
+      </p>
+      <div class="row">
+        <a class="demo-link" href="#" data-tag="VIEW">A sample link</a>
+        <button class="demo-btn" type="button" data-tag="OPEN">A sample button</button>
+        <a class="demo-link" href="mailto:mahalakshmikaliraj6@gmail.com" data-tag="MAIL">Email me</a>
+      </div>
+      <div class="hint">Move slowly, then fast</div>
+      <div class="note">
+        A: corner brackets + centre dot, brackets pull in and turn lilac on hover. B: cobalt ring that stretches
+        with speed and fills lilac on hover. C: orange dot with a mono tag on hover. D: soft circle that inverts
+        the colours under it.
+      </div>
+    </div>
+
+    <!-- A -->
+    <div class="cur" id="curA" aria-hidden="true">
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <!-- B -->
+    <div class="cur" id="curB" aria-hidden="true">
+      <span class="ring"></span>
+      <span class="dot"></span>
+    </div>
+    <!-- C -->
+    <div class="cur" id="curC" aria-hidden="true">
+      <span class="dot"></span>
+      <span class="tag" id="curTag">VIEW</span>
+    </div>
+    <!-- D -->
+    <div class="cur" id="curD" aria-hidden="true"></div>
+
+    <script>
+      const body = document.body
+      const cursor = document.getElementById('curA')
+      const curA = document.getElementById('curA')
+      const curB = document.getElementById('curB')
+      const curC = document.getElementById('curC')
+      const curD = document.getElementById('curD')
+      const tag = document.getElementById('curTag')
+      const ringB = curB.querySelector('.ring')
+      const frameA = curA.querySelector('.frame')
+
+      let opt = 'A'
+      let mx = innerWidth / 2
+      let my = innerHeight / 2
+      let cx = mx
+      let cy = my
+      let hover = false
+      let on = false
+
+      const fine = matchMedia('(hover: hover) and (pointer: fine)')
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+      if (fine.matches && !reduce.matches) {
+        window.addEventListener('mousemove', (e) => {
+          mx = e.clientX
+          my = e.clientY
+          if (!on) {
+            on = true
+            cx = mx
+            cy = my
+            body.classList.add('on')
+            body.dataset.cur = opt
+          }
+        })
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const t = e.target
+        const hit = t && t.closest ? t.closest('a, button') : null
+        hover = !!hit
+        if (hit) {
+          const label =
+            hit.dataset.tag ||
+            (hit.tagName === 'A' && (hit.getAttribute('href') || '').startsWith('mailto') ? 'MAIL' : 'VIEW')
+          tag.textContent = label
+        }
+     })
+
+      document.querySelectorAll('.sw[data-opt]').forEach((b) => {
+        b.addEventListener('click', () => {
+          opt = b.dataset.opt
+          body.dataset.cur = opt
+          document.querySelectorAll('.sw[data-opt]').forEach((x) => x.classList.toggle('on', x === b))
+        })
+      })
+      document.getElementById('theme').addEventListener('click', () => body.classList.toggle('light'))
+
+      function loop() {
+        cx += (mx - cx) * 0.3
+        cy += (my - cy) * 0.3
+        const lx = mx - cx
+        const ly = my - cy
+        const sp = Math.hypot(lx, ly)
+        const ang = (Math.atan2(ly, lx) * 180) / Math.PI
+
+        curA.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+        curB.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+        curC.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+        curD.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+
+        if (opt === 'A') {
+          const tilt = Math.max(-14, Math.min(14, lx * 0.7))
+          curA.classList.toggle('hov', hover)
+          // keep the tilt separate from the hover transform via CSS variable
+          frameA.style.rotate = hover ? '0deg' : tilt + 'deg'
+        }
+        if (opt === 'B') {
+          const sx = 1 + Math.min(sp * 0.03, 0.9)
+          const sy = 1 / Math.sqrt(sx)
+          ringB.style.transform = `rotate(${ang}deg) scale(${sx}, ${sy})`
+          curB.classList.toggle('hov', hover)
+        }
+        if (opt === 'C') {
+          curC.classList.toggle('hov', hover)
+        }
+        if (opt === 'D') {
+          curD.classList.toggle('hov', hover)
+        }
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
