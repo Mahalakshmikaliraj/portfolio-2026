@@ -16,9 +16,35 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
       else if (e.key === 'ArrowRight') onNext()
       else if (e.key === 'ArrowLeft') onPrev()
     }
+
+    // A header or menu link (#about, #work ...) closes this tool page and jumps to the section.
+    const goToHash = (id) => {
+      onClose()
+      setTimeout(() => {
+        const target = id ? document.getElementById(id) : null
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        else window.scrollTo({ top: 0, behavior: 'smooth' })
+      }, 80)
+    }
+
+    const onDocClick = (e) => {
+      const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null
+      if (!a) return
+      e.preventDefault()
+      const id = a.getAttribute('href').slice(1)
+      history.replaceState(null, '', '#' + id)
+      goToHash(id)
+    }
+
+    const onHashChange = () => goToHash(location.hash.slice(1))
+
     window.addEventListener('keydown', onKey)
+    document.addEventListener('click', onDocClick, true)
+    window.addEventListener('hashchange', onHashChange)
     return () => {
       window.removeEventListener('keydown', onKey)
+      document.removeEventListener('click', onDocClick, true)
+      window.removeEventListener('hashchange', onHashChange)
       document.body.style.overflow = prevOverflow
     }
   }, [onClose, onPrev, onNext])

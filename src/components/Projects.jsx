@@ -14,7 +14,7 @@ export default function Projects() {
   const close = () => {
     setActive(null)
     requestAnimationFrame(() => {
-      if (openerRef.current) openerRef.current.focus()
+      if (openerRef.current) openerRef.current.focus({ preventScroll: true })
     })
   }
 
