@@ -118,25 +118,32 @@ export default function Expertise() {
               </div>
             </article>
           ))}
-        </div>
 
-        <article className="coordination-strip tone-lilac" data-reveal="up">
-          <div className="coordination-main">
-            <span className="eyebrow eyebrow-lilac">Also // Project Coordination</span>
-            <h3 className="display coordination-title">I kept projects moving before I wrote code.</h3>
-            <p className="coordination-text">
-              My first 3 months at Catnip Infotech were as a Project Coordinator trainee. I prepared project
-              documents, connected with clients, gathered requirements and worked with the developers to close the
-              gaps. Then I moved into AI development.
-            </p>
-          </div>
-          <ul className="chip-row coordination-tags" aria-label="Coordination skills">
-            <li className="chip">Project documents</li>
-            <li className="chip">Client communication</li>
-            <li className="chip">Requirement gathering</li>
-            <li className="chip">Developer coordination</li>
-          </ul>
-        </article>
+          <article className="expertise-panel expertise-panel-wide tone-lilac" style={{ '--panel-i': 3 }}>
+            <span className="expertise-num display">04</span>
+            <div className="expertise-main">
+              <span className="eyebrow eyebrow-lilac">Also — project work</span>
+              <h3 className="display expertise-title">Project Coordination</h3>
+              <p className="expertise-text">
+                I kept projects moving before I wrote code. My first 3 months at Catnip Infotech were as a Project
+                Coordinator trainee. I prepared project documents, connected with clients, gathered requirements and
+                worked with the developers to close the gaps. Then I moved into AI development.
+              </p>
+              <ul className="chip-row" aria-label="Coordination skills">
+                {['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'].map(
+                  (skill, i) => (
+                    <li key={skill} className="chip" style={{ '--chip-i': i }}>
+                      {skill}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+            <div className="expertise-graphic">
+              <AreaGraphic type="flow" />
+            </div>
+          </article>
+        </div>
       </div>
 
       {active !== null && (
