@@ -1,13 +1,31 @@
 import { educationList, certificationList } from '../data/projects.js'
 
-function Ticket({ item }) {
+function CapIcon() {
   return (
-    <div className={`ticket tone-${item.tone}`} data-reveal="up">
-      <span className="ticket-side">
-        <span className="ticket-dot" aria-hidden="true" />
-        {item.label}
-      </span>
-      <span className="ticket-name">{item.name}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4 2.5 8.6 12 13.2l9.5-4.6L12 4Z" />
+      <path d="M6.2 11.4v4.2c0 1.6 2.6 2.9 5.8 2.9s5.8-1.3 5.8-2.9v-4.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M21.5 8.6v4.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function EduCard({ item, i }) {
+  return (
+    <div className={`edu-card tone-${item.tone}`} data-reveal="up" style={{ '--edu-i': i }}>
+      <div className="edu-card-inner">
+        <span className="edu-shine" aria-hidden="true" />
+        <span className="edu-badge" aria-hidden="true">
+          <CapIcon />
+        </span>
+        <span className="edu-body">
+          <span className="edu-label">
+            <span className="cert-dot" aria-hidden="true" />
+            {item.label}
+          </span>
+          <span className="edu-name display">{item.name}</span>
+        </span>
+      </div>
     </div>
   )
 }
@@ -69,10 +87,15 @@ export default function Education() {
 
         <div className="edu-grid">
           <div className="edu-col">
-            <h3>Education</h3>
-            <div className="ticket-grid">
-              {educationList.map((item) => (
-                <Ticket key={item.name} item={item} />
+            <h3>
+              Education
+              <span className="trophy trophy-edu" aria-hidden="true">
+                <CapIcon />
+              </span>
+            </h3>
+            <div className="edu-card-grid">
+              {educationList.map((item, i) => (
+                <EduCard key={item.name} item={item} i={i} />
               ))}
             </div>
           </div>

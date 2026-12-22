@@ -3036,6 +3036,157 @@ main,
   }
 }
 
+/* ---------- education: degree cards with shine and tilt ---------- */
+
+.trophy-edu {
+  background: var(--accent-3);
+  color: #111111;
+  box-shadow: 0 6px 16px -6px rgba(140, 110, 255, 0.85);
+  animation-delay: -1.2s;
+}
+
+.edu-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.edu-card {
+  min-width: 0;
+}
+
+.edu-card-inner {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.edu-card-inner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--tone);
+}
+
+.edu-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, var(--shine) 50%, transparent 65%);
+  transform: translateX(-135%);
+  animation: eduShine 5.2s ease-in-out infinite;
+  animation-delay: calc(0.8s + var(--edu-i, 0) * 1.1s);
+  pointer-events: none;
+}
+
+@keyframes eduShine {
+  0% {
+    transform: translateX(-135%);
+  }
+  55%,
+  100% {
+    transform: translateX(135%);
+  }
+}
+
+:root {
+  --shine: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='dark'] {
+  --shine: rgba(255, 255, 255, 0.13);
+}
+
+.edu-badge {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--tone);
+  color: var(--tone-ink);
+  box-shadow: 0 10px 20px -10px var(--tone);
+  animation: capTilt 3.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--edu-i, 0) * -1.4s);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.edu-badge svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+@keyframes capTilt {
+  from {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+  to {
+    transform: rotate(6deg) translateY(2px);
+  }
+}
+
+.edu-card:hover .edu-card-inner {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-pop);
+  border-color: var(--tone);
+}
+
+.edu-card:hover .edu-badge {
+  animation: none;
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.edu-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.edu-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.edu-name {
+  font-weight: 700;
+  font-size: clamp(1.12rem, 1.6vw, 1.38rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .edu-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
