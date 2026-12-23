@@ -36,7 +36,7 @@ export default function Projects() {
 
         <ol className="case-list">
           {projects.map((p, i) => (
-            <li key={p.id} className={`case-item tone-${p.tone}`} data-reveal="up">
+            <li key={p.id} className={`case-item tone-${p.tone}${p.featured ? ' is-featured' : ''}`} data-reveal="up">
               <SpotlightCard
                 className="case-spot"
                 spotlightColor="#6b87ff"
@@ -51,6 +51,7 @@ export default function Projects() {
                   <span className="case-num display">{p.num}</span>
                   <span className="case-title">{p.title}</span>
                   <span className="case-meta">
+                    {p.featured && <span className="case-feature">★ Featured</span>}
                     <span className="case-cat">{p.catLabel}</span>
                     <span className="case-arrow" aria-hidden="true">
                       ↗

@@ -136,6 +136,13 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
               </ul>
             </div>
 
+            {p.link && (
+              <a className="casefile-link" href={p.link} target="_blank" rel="noreferrer">
+                {p.linkLabel || 'View on Behance'}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+
             <p className="casefile-draft">
               Description is a draft written from the brief. Edit it in <code>src/data/projects.js</code>.
             </p>
