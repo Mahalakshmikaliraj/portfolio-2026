@@ -495,7 +495,7 @@ export const toolkit = [
 
 export const experienceList = [
   {
-    role: 'AI Developer',
+    role: 'AI Automation Developer',
     current: true,
     company: 'Catnip Infotech Pvt. Ltd.',
     field: 'AI & RPA Automation',
@@ -504,22 +504,18 @@ export const experienceList = [
       'I work at the client place. I build AI and RPA automation flows with IBM RPA, Python, OCR and PDF extraction on billing, hiring and salary processes. In my first 3 months I also handled project coordination: project documents, client requirements and follow-up with the developers.',
   },
   {
-    role: 'UI/UX Designer Intern',
-    company: 'Vinsup Infotech Pvt. Ltd.',
-    field: 'Design',
-    tone: 'orange',
-  },
-  {
-    role: 'Graphic Design Intern',
+    role: 'Graphic Designer',
     company: 'Brandzone Design Institute',
     field: 'Design',
     tone: 'orange',
+    period: '2025',
   },
   {
-    role: 'Freelance Graphic Designer',
-    company: 'Surabhi Makeover',
+    role: 'UI/UX Design Intern',
+    company: 'Vinsup Infotech Pvt. Ltd.',
     field: 'Design',
     tone: 'orange',
+    period: '2024',
   },
 ]
 
