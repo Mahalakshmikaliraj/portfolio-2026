@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { projects } from '../data/projects.js'
 import BgvConsole from './BgvConsole.jsx'
+import ToolIcon from './ToolIcon.jsx'
 
 function FlowVisual() {
   return (
@@ -127,7 +128,8 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
               <h3>Tools used</h3>
               <ul className="chip-row">
                 {p.tools.map((tool) => (
-                  <li key={tool} className="chip">
+                  <li key={tool} className="chip chip-tool">
+                    <ToolIcon name={tool} />
                     {tool}
                   </li>
                 ))}
