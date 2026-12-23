@@ -219,20 +219,19 @@ export default function Expertise() {
                 <h3 className="display expertise-title">{card.title}</h3>
                 <p className="expertise-text">{card.text}</p>
                 {card.kind === 'tools' ? (
-                  <ul className="chip-row">
+                  <ul className="tool-tiles">
                     {card.tools.map((tool, ti) => (
                       <li key={tool} style={{ '--chip-i': ti }}>
                         <button
                           type="button"
-                          className="chip chip-btn"
+                          className="tool-tile"
                           onClick={(e) => open(tool, e)}
                           aria-haspopup="dialog"
                         >
-                          <ToolIcon name={tool} />
-                          {tool}
-                          <span className="chip-arrow" aria-hidden="true">
-                            ↗
+                          <span className="tool-tile-icon">
+                            <ToolIcon name={tool} />
                           </span>
+                          <span className="tool-tile-name">{tool}</span>
                         </button>
                       </li>
                     ))}

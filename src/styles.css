@@ -988,7 +988,8 @@ button {
   flex: 1;
 }
 
-.expertise-panel .chip-row {
+.expertise-panel .chip-row,
+.expertise-panel .tool-tiles {
   margin-top: auto;
 }
 
@@ -2692,6 +2693,81 @@ main,
   opacity: 0.75;
 }
 
+/* tool logo tiles (Expertise cards + Case File tools) */
+
+.tool-tiles {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tool-tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 10px 4px 9px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: center;
+}
+
+button.tool-tile {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+button.tool-tile:hover,
+button.tool-tile:focus-visible {
+  background: var(--tone);
+  border-color: transparent;
+  color: var(--tone-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.tool-tile-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.tool-tile-icon .tool-icon {
+  height: 26px;
+  max-width: 32px;
+}
+
+.tool-tile-name {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .tool-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* expertise carousel controls */
 
 .expertise-controls {
@@ -3034,12 +3110,14 @@ main,
   transform: translateY(-4px);
 }
 
-/* tool chips drop from the top one by one and settle */
-.expertise-panel .chip-row li {
+/* tool chips and tiles drop from the top one by one and settle */
+.expertise-panel .chip-row li,
+.expertise-panel .tool-tiles li {
   opacity: 0;
 }
 
-.expertise-panel.is-in .chip-row li {
+.expertise-panel.is-in .chip-row li,
+.expertise-panel.is-in .tool-tiles li {
   opacity: 1;
   animation: chipFall 0.62s cubic-bezier(0.28, 1.45, 0.55, 1) backwards;
   animation-delay: calc(0.34s + var(--panel-i, 0) * 0.16s + var(--chip-i, 0) * 0.075s);
@@ -3844,7 +3922,8 @@ main,
   }
 
   .expertise-panel,
-  .expertise-panel .chip-row li {
+  .expertise-panel .chip-row li,
+  .expertise-panel .tool-tiles li {
     opacity: 1 !important;
     transform: none !important;
   }

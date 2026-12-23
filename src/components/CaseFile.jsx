@@ -254,11 +254,13 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
 
             <div className="casefile-block">
               <h3>Tools used</h3>
-              <ul className="chip-row">
+              <ul className="tool-tiles">
                 {p.tools.map((tool) => (
-                  <li key={tool} className="chip chip-tool">
-                    <ToolIcon name={tool} />
-                    {tool}
+                  <li key={tool} className="tool-tile">
+                    <span className="tool-tile-icon">
+                      <ToolIcon name={tool} />
+                    </span>
+                    <span className="tool-tile-name">{tool}</span>
                   </li>
                 ))}
               </ul>
