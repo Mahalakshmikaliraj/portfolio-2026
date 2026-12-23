@@ -2188,6 +2188,49 @@ button {
   padding-bottom: 0;
 }
 
+/* zig-zag timeline on wider screens */
+@media (min-width: 900px) {
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    width: calc(50% - 28px);
+    padding: 0 0 24px;
+    margin-bottom: 24px;
+    border-bottom: 0;
+  }
+  .timeline-item:nth-child(odd) {
+    margin-right: auto;
+    padding-right: 24px;
+    text-align: right;
+  }
+  .timeline-item:nth-child(even) {
+    margin-left: auto;
+    padding-left: 24px;
+    text-align: left;
+  }
+  .timeline-item:nth-child(odd) .timeline-dot {
+    left: auto;
+    right: -36px;
+  }
+  .timeline-item:nth-child(even) .timeline-dot {
+    left: -36px;
+  }
+  .timeline-item:nth-child(odd) .timeline-head {
+    justify-content: flex-end;
+  }
+  .timeline-item:nth-child(odd) .timeline-company {
+    justify-content: flex-end;
+  }
+  .timeline-item:nth-child(odd) .timeline-desc {
+    margin-left: auto;
+  }
+  .timeline-item:nth-child(odd):hover .timeline-role {
+    transform: translateX(-4px);
+  }
+}
+
 .timeline-dot {
   position: absolute;
   left: 0;
