@@ -14,6 +14,9 @@ import uiUx from '../assets/tools/ui-ux.svg'
 import adobeIllustrator from '../assets/tools/adobe-illustrator.svg'
 import photoshop from '../assets/tools/photoshop.svg'
 import canva from '../assets/tools/canva.svg'
+import word from '../assets/tools/word.svg'
+import pdf from '../assets/tools/pdf.svg'
+import powerpoint from '../assets/tools/powerpoint.svg'
 
 export const toolIcons = {
   Python: python,
@@ -31,4 +34,7 @@ export const toolIcons = {
   'Adobe Illustrator': adobeIllustrator,
   Photoshop: photoshop,
   Canva: canva,
+  Word: word,
+  PDF: pdf,
+  PowerPoint: powerpoint,
 }

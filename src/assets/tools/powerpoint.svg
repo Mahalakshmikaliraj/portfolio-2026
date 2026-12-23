@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Microsoft PowerPoint">
+  <rect x="4" y="4" width="40" height="40" rx="6" fill="#D24726"/>
+  <rect x="12" y="12" width="24" height="16" rx="2" fill="#ffffff"/>
+  <path d="M16 16h8a4 4 0 0 1 0 8h-8v-8z" fill="#D24726"/>
+  <rect x="16" y="30" width="16" height="3" rx="1.5" fill="#ffffff"/>
+</svg>

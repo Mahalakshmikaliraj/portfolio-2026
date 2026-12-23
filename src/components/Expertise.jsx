@@ -264,7 +264,11 @@ export default function Expertise() {
                   <ul className="chip-row" aria-label="Coordination skills">
                     {card.skills.map((skill, i) => (
                       <li key={skill} className="chip chip-skill" style={{ '--chip-i': i }}>
-                        <SkillIcon name={skill} />
+                        {['Word', 'PDF', 'PowerPoint'].includes(skill) ? (
+                          <ToolIcon name={skill} />
+                        ) : (
+                          <SkillIcon name={skill} />
+                        )}
                         {skill}
                       </li>
                     ))}

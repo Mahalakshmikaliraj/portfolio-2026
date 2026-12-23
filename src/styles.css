@@ -3023,6 +3023,14 @@ button.tool-tile:focus-visible {
   color: color-mix(in srgb, var(--tone) 70%, var(--ink));
 }
 
+.chip-skill .tool-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: block;
+  border-radius: 4px;
+}
+
 /* graphic 04: nodes link and pulse */
 
 .g-nodes path {
