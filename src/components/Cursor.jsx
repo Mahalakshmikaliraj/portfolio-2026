@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// Splash cursor: a small WebGL fluid that trails the pointer in ink and bursts on click.
-// Ink colours follow the site palette (cobalt, lilac, orange). Falls back to the normal cursor
-// when WebGL2 or reduced-motion says no.
+// Splash cursor: a small WebGL fluid that trails the pointer in one soft ink colour.
+// Falls back to the normal cursor when WebGL2 or reduced-motion says no.
 
 const VERT = `
 precision highp float;
@@ -182,13 +181,9 @@ void main () {
   gl_FragColor = texture2D(uTexture, vUv);
 }`
 
-// Ink palette: cobalt, lilac, orange, sky.
-const PALETTE = [
-  [0.12, 0.23, 1.0],
-  [0.79, 0.72, 1.0],
-  [1.0, 0.36, 0.16],
-  [0.4, 0.62, 1.0],
-]
+// One soft ink colour: light cobalt blue.
+const INK = [0.42, 0.54, 1.0]
+const INK_AMOUNT = 0.24
 
 export default function Cursor() {
   const canvasRef = useRef(null)
@@ -220,9 +215,8 @@ export default function Cursor() {
       PRESSURE: 0.8,
       ITERS: coarse ? 12 : 18,
       CURL: 28,
-      RADIUS: 0.0024,
-      FORCE: 6000,
-      BURST: 7,
+      RADIUS: 0.002,
+      FORCE: 5200,
     }
 
     // ---- shaders ----
@@ -492,8 +486,6 @@ export default function Cursor() {
     }
 
     // ---- pointer input ----
-    let colorIndex = 0
-    let colorTimer = 0
     let lastX = null
     let lastY = null
 
@@ -515,21 +507,13 @@ export default function Cursor() {
       lastX = x
       lastY = y
       if (Math.abs(dx) + Math.abs(dy) < 0.0002) return
-      splat(x, y, dx * params.FORCE, dy * params.FORCE, PALETTE[colorIndex], 0.42)
+      splat(x, y, dx * params.FORCE, dy * params.FORCE, INK, INK_AMOUNT)
     }
 
     const onDown = (e) => {
       const { x, y } = toUv(e.clientX, e.clientY)
       lastX = x
       lastY = y
-      colorIndex = (colorIndex + 1) % PALETTE.length
-      colorTimer = 0
-      for (let i = 0; i < params.BURST; i++) {
-        const angle = Math.random() * Math.PI * 2
-        const speed = 260 + Math.random() * 340
-        const rgb = PALETTE[(colorIndex + i) % PALETTE.length]
-        splat(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, rgb, 1.15)
-      }
     }
 
     const onUp = () => {
@@ -589,11 +573,6 @@ export default function Cursor() {
       const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.033)
       lastTime = now
       if (resizeCanvas()) initFramebuffers()
-      colorTimer += dt
-      if (colorTimer > 0.55) {
-        colorTimer = 0
-        colorIndex = (colorIndex + 1) % PALETTE.length
-      }
       step(dt)
       render()
       if (fine && tag) {
