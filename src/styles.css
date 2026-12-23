@@ -2668,12 +2668,12 @@ main,
   border-color: color-mix(in srgb, var(--tone) 60%, transparent);
 }
 
-.chip-skill::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tone);
+.chip-skill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  display: block;
+  color: color-mix(in srgb, var(--tone) 70%, var(--ink));
 }
 
 /* graphic 04: nodes link and pulse */

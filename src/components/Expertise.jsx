@@ -17,6 +17,50 @@ const cards = [
   },
 ]
 
+function SkillIcon({ name }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  }
+  if (name === 'Project documents') {
+    return (
+      <svg {...common}>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </svg>
+    )
+  }
+  if (name === 'Client communication') {
+    return (
+      <svg {...common}>
+        <path d="M21 12a8 8 0 0 1-8 8H4l2.3-3.2A8 8 0 1 1 21 12Z" />
+        <circle cx="8.5" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  if (name === 'Requirement gathering') {
+    return (
+      <svg {...common}>
+        <rect x="5" y="4.5" width="14" height="16.5" rx="2" />
+        <path d="M9 4.5V3.8A1.3 1.3 0 0 1 10.3 2.5h3.4A1.3 1.3 0 0 1 15 3.8v.7" />
+        <path d="m8.8 11.8 1.6 1.6 3.4-3.6M8.8 17h6.4" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13" />
+    </svg>
+  )
+}
+
 function AreaGraphic({ type }) {
   if (type === 'bars') {
     return (
@@ -197,6 +241,7 @@ export default function Expertise() {
                   <ul className="chip-row" aria-label="Coordination skills">
                     {card.skills.map((skill, i) => (
                       <li key={skill} className="chip chip-skill" style={{ '--chip-i': i }}>
+                        <SkillIcon name={skill} />
                         {skill}
                       </li>
                     ))}
