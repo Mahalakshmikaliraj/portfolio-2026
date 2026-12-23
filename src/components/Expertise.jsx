@@ -2,6 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { expertiseAreas, toolkit } from '../data/projects.js'
 import ToolDialog from './ToolDialog.jsx'
 
+const cards = [
+  ...expertiseAreas.map((area) => ({ ...area, kind: 'tools' })),
+  {
+    num: '04',
+    key: 'coordination',
+    title: 'Project Coordination',
+    tone: 'green',
+    text: 'My role is AI Developer, and I work at the client place. In my first 3 months I also handled project coordination: project documents, client calls, requirements and work with the developers.',
+    skills: ['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'],
+    graphic: 'nodes',
+    kind: 'skills',
+  },
+]
+
 function AreaGraphic({ type }) {
   if (type === 'bars') {
     return (
@@ -23,6 +37,16 @@ function AreaGraphic({ type }) {
       </svg>
     )
   }
+  if (type === 'nodes') {
+    return (
+      <svg className="g-nodes" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M32 60h16M72 60h16" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="5 4" />
+        <circle cx="20" cy="60" r="12" />
+        <circle cx="60" cy="60" r="12" />
+        <circle cx="100" cy="60" r="12" />
+      </svg>
+    )
+  }
   return (
     <svg className="g-shapes" viewBox="0 0 120 120" aria-hidden="true">
       <circle cx="44" cy="46" r="28" />
@@ -34,11 +58,14 @@ function AreaGraphic({ type }) {
 
 export default function Expertise() {
   const [active, setActive] = useState(null)
+  const [cardIndex, setCardIndex] = useState(0)
+  const [nudged, setNudged] = useState(false)
   const openerRef = useRef(null)
   const listRef = useRef(null)
+  const rafRef = useRef(0)
+  const nudgedRef = useRef(false)
 
-  // Slide the 3 cards in from the left when the row is in view.
-  // Clear them when it leaves, so the slide plays again on the next visit.
+  // Slide the cards in when the row is in view, and nudge the row once to hint swipe.
   useEffect(() => {
     const list = listRef.current
     if (!list) return
@@ -50,13 +77,54 @@ export default function Expertise() {
     }
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => set(e.isIntersecting))
+        entries.forEach((e) => {
+          set(e.isIntersecting)
+          if (e.isIntersecting && !nudgedRef.current) {
+            nudgedRef.current = true
+            setNudged(true)
+          }
+        })
       },
       { threshold: 0.2 },
     )
     io.observe(list)
     return () => io.disconnect()
   }, [])
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
+
+  const trackIndex = () => {
+    const list = listRef.current
+    if (!list) return
+    const base = list.getBoundingClientRect().left
+    let best = 0
+    let bestDist = Infinity
+    Array.from(list.children).forEach((child, i) => {
+      const dist = Math.abs(child.getBoundingClientRect().left - base)
+      if (dist < bestDist) {
+        bestDist = dist
+        best = i
+      }
+    })
+    setCardIndex(best)
+  }
+
+  const onScroll = () => {
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(trackIndex)
+  }
+
+  const goTo = (index) => {
+    const list = listRef.current
+    if (!list) return
+    const target = Math.max(0, Math.min(cards.length - 1, index))
+    const card = list.children[target]
+    if (!card) return
+    const left = card.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
+    setCardIndex(target)
+  }
 
   const open = (name, e) => {
     const i = toolkit.findIndex((t) => t.name === name)
@@ -82,68 +150,104 @@ export default function Expertise() {
         <div className="section-head expertise-head" data-reveal="up">
           <span className="eyebrow eyebrow-cobalt">Expertise // 02</span>
           <h2 className="display section-title">Three ways I solve problems</h2>
-          <p className="expertise-hint">Select any tool to open its own page and see what I can do with it.</p>
+          <p className="expertise-hint">
+            Swipe the cards to see all four. Tap a tool to open its own page and see what I can do with it.
+          </p>
         </div>
-        <div className="expertise-list" ref={listRef}>
-          {expertiseAreas.map((area, pi) => (
+
+        <div
+          className={`expertise-list${nudged ? ' is-nudge' : ''}`}
+          ref={listRef}
+          onScroll={onScroll}
+          tabIndex={0}
+          role="region"
+          aria-label="Expertise cards. Swipe or use the dots and arrows to move between cards."
+        >
+          {cards.map((card, ci) => (
             <article
-              key={area.key}
-              className={`expertise-panel tone-${area.tone}`}
-              style={{ '--panel-i': pi }}
+              key={card.key}
+              className={`expertise-panel tone-${card.tone}`}
+              style={{ '--panel-i': ci }}
             >
-              <span className="expertise-num display">{area.num}</span>
+              <span className="expertise-num display">{card.num}</span>
               <div className="expertise-main">
-                <h3 className="display expertise-title">{area.title}</h3>
-                <p className="expertise-text">{area.text}</p>
-                <ul className="chip-row">
-                  {area.tools.map((tool, ti) => (
-                    <li key={tool} style={{ '--chip-i': ti }}>
-                      <button
-                        type="button"
-                        className="chip chip-btn"
-                        onClick={(e) => open(tool, e)}
-                        aria-haspopup="dialog"
-                      >
-                        {tool}
-                        <span className="chip-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <h3 className="display expertise-title">{card.title}</h3>
+                <p className="expertise-text">{card.text}</p>
+                {card.kind === 'tools' ? (
+                  <ul className="chip-row">
+                    {card.tools.map((tool, ti) => (
+                      <li key={tool} style={{ '--chip-i': ti }}>
+                        <button
+                          type="button"
+                          className="chip chip-btn"
+                          onClick={(e) => open(tool, e)}
+                          aria-haspopup="dialog"
+                        >
+                          {tool}
+                          <span className="chip-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="chip-row" aria-label="Coordination skills">
+                    {card.skills.map((skill, i) => (
+                      <li key={skill} className="chip chip-skill" style={{ '--chip-i': i }}>
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <div className="expertise-graphic">
-                <AreaGraphic type={area.graphic} />
+                <AreaGraphic type={card.graphic} />
               </div>
             </article>
           ))}
+        </div>
 
-          <article className="expertise-panel expertise-panel-wide tone-lilac" style={{ '--panel-i': 3 }}>
-            <span className="expertise-num display">04</span>
-            <div className="expertise-main">
-              <span className="eyebrow eyebrow-lilac">Also — project work</span>
-              <h3 className="display expertise-title">Project Coordination</h3>
-              <p className="expertise-text">
-                My role at Catnip Infotech is AI Developer, and I work at the client place. In my first 3 months I
-                also handled project coordination. I prepared project documents, connected with the client,
-                gathered requirements and worked with the developers to close the gaps. After that I moved fully
-                into AI development.
-              </p>
-              <ul className="chip-row" aria-label="Coordination skills">
-                {['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'].map(
-                  (skill, i) => (
-                    <li key={skill} className="chip" style={{ '--chip-i': i }}>
-                      {skill}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-            <div className="expertise-graphic">
-              <AreaGraphic type="flow" />
-            </div>
-          </article>
+        <div className="expertise-controls">
+          <span className="expertise-swipe" aria-hidden="true">
+            Swipe
+            <span className="expertise-swipe-arrow">→</span>
+          </span>
+          <div className="expertise-dots" role="group" aria-label="Choose an expertise card">
+            {cards.map((card, i) => (
+              <button
+                key={card.key}
+                type="button"
+                className={`expertise-dot${i === cardIndex ? ' is-active' : ''}`}
+                aria-label={`Card ${i + 1} of ${cards.length}: ${card.title}`}
+                aria-current={i === cardIndex ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+          <div className="expertise-tail">
+            <span className="expertise-counter" aria-hidden="true">
+              {String(cardIndex + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              className="expertise-arrow"
+              onClick={() => goTo(cardIndex - 1)}
+              disabled={cardIndex === 0}
+              aria-label="Previous card"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="expertise-arrow"
+              onClick={() => goTo(cardIndex + 1)}
+              disabled={cardIndex === cards.length - 1}
+              aria-label="Next card"
+            >
+              →
+            </button>
+          </div>
         </div>
       </div>
 
