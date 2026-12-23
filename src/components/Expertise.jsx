@@ -56,25 +56,25 @@ function SkillIcon({ name }) {
   }
   if (name === 'Word') {
     return (
-      <svg {...common}>
-        <rect x="4" y="3.5" width="16" height="17" rx="2" />
-        <path d="M7.5 8.5 9.5 16l2.5-6 2.5 6 2-7.5" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="#2B579A" />
+        <text x="12" y="16.5" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff" fontFamily="Arial, sans-serif">W</text>
       </svg>
     )
   }
   if (name === 'PDF') {
     return (
-      <svg {...common}>
-        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-        <path d="M14 3v5h5M9 12h2.5a1.8 1.8 0 1 0 0-3.6H9v7.6M13 12h3M13 15.6h2.2" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="#D32F2F" />
+        <text x="12" y="15" textAnchor="middle" fontSize="8" fontWeight="700" fill="#ffffff" fontFamily="Arial, sans-serif">PDF</text>
       </svg>
     )
   }
   if (name === 'PowerPoint') {
     return (
-      <svg {...common}>
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <path d="M8 8h4a2.2 2.2 0 0 1 0 4.4H8V8ZM8 12.4V16" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="#D24726" />
+        <text x="12" y="16.5" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff" fontFamily="Arial, sans-serif">P</text>
       </svg>
     )
   }
