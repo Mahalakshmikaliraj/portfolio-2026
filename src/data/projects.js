@@ -12,6 +12,12 @@ import two99Website from '../assets/two99/09-website.webp'
 import two99AppIcon from '../assets/two99/10-app-icon.webp'
 import two99Billboard from '../assets/two99/11-billboard.webp'
 import two99Metro from '../assets/two99/12-metro-ads.webp'
+import gaming01 from '../assets/gaming/gaming-01.webp'
+import gaming02 from '../assets/gaming/gaming-02.webp'
+import gaming03 from '../assets/gaming/gaming-03.webp'
+import gaming04 from '../assets/gaming/gaming-04.webp'
+import gaming05 from '../assets/gaming/gaming-05.webp'
+import gaming06 from '../assets/gaming/gaming-06.webp'
 
 export const projects = [
   {
@@ -184,6 +190,33 @@ export const projects = [
       'Branding work for Surabhi Makeover. It covers the brand look and the design assets used for promotion, made with Adobe Illustrator, Photoshop and Canva.',
     visual: 'poster',
     mark: 'SM',
+  },
+  {
+    id: 'gaming-app-case-study',
+    num: '08',
+    title: 'Gaming App Case Study',
+    category: 'design',
+    catLabel: 'Design',
+    tone: 'cobalt',
+    featured: true,
+    link: 'https://www.behance.net/gallery/208273199/Gaming-App-Case-Study',
+    linkLabel: 'View the full case study on Behance',
+    galleryAllLabel: 'See all screens on Behance',
+    tools: ['Figma'],
+    role: 'UI/UX Designer',
+    roleConfirm: false,
+    summary:
+      'A mobile gaming app case study. It brings all types of games into one app for download, with the main screens and flow designed in Figma. The full case study is on Behance.',
+    visual: 'gallery',
+    gallery: [
+      { src: gaming01, caption: 'Screen 1', alt: 'Gaming app screen 1.' },
+      { src: gaming02, caption: 'Screen 2', alt: 'Gaming app screen 2.' },
+      { src: gaming03, caption: 'Screen 3', alt: 'Gaming app screen 3.' },
+      { src: gaming04, caption: 'Screen 4', alt: 'Gaming app screen 4.' },
+      { src: gaming05, caption: 'Screen 5', alt: 'Gaming app screen 5.' },
+      { src: gaming06, caption: 'Screen 6', alt: 'Gaming app screen 6.' },
+    ],
+    mark: 'GAM',
   },
 ]
 
