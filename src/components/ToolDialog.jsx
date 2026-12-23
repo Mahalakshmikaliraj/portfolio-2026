@@ -95,9 +95,6 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
               )}
             </div>
 
-            <p className="casefile-draft">
-              Capability text is a draft. Edit it in <code>src/data/projects.js</code>.
-            </p>
 
             <div className="casefile-nav">
               <button type="button" className="btn btn-ghost btn-dark" onClick={onClose}>

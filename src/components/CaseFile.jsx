@@ -273,9 +273,6 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
               </a>
             )}
 
-            <p className="casefile-draft">
-              Description is a draft written from the brief. Edit it in <code>src/data/projects.js</code>.
-            </p>
 
             <div className="casefile-nav">
               <button type="button" className="btn btn-ghost btn-dark" onClick={onClose}>
