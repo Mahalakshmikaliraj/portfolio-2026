@@ -11,7 +11,7 @@ const cards = [
     title: 'Project Coordination',
     tone: 'green',
     text: 'My role is AI Developer, and I work at the client place. In my first 3 months I also handled project coordination: project documents, client calls, requirements and work with the developers.',
-    skills: ['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'],
+    skills: ['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination', 'Word', 'PDF', 'PowerPoint'],
     graphic: 'nodes',
     kind: 'skills',
   },
@@ -51,6 +51,30 @@ function SkillIcon({ name }) {
         <rect x="5" y="4.5" width="14" height="16.5" rx="2" />
         <path d="M9 4.5V3.8A1.3 1.3 0 0 1 10.3 2.5h3.4A1.3 1.3 0 0 1 15 3.8v.7" />
         <path d="m8.8 11.8 1.6 1.6 3.4-3.6M8.8 17h6.4" />
+      </svg>
+    )
+  }
+  if (name === 'Word') {
+    return (
+      <svg {...common}>
+        <rect x="4" y="3.5" width="16" height="17" rx="2" />
+        <path d="M7.5 8.5 9.5 16l2.5-6 2.5 6 2-7.5" />
+      </svg>
+    )
+  }
+  if (name === 'PDF') {
+    return (
+      <svg {...common}>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5M9 12h2.5a1.8 1.8 0 1 0 0-3.6H9v7.6M13 12h3M13 15.6h2.2" />
+      </svg>
+    )
+  }
+  if (name === 'PowerPoint') {
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M8 8h4a2.2 2.2 0 0 1 0 4.4H8V8ZM8 12.4V16" />
       </svg>
     )
   }
