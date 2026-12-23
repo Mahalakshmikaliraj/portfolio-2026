@@ -2495,10 +2495,19 @@ main,
   line-height: 1.5;
 }
 
+.tool-icon {
+  height: 14px;
+  width: auto;
+  max-width: 22px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+}
+
 .chip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-weight: 500;
   font-size: 0.72rem;
@@ -2745,11 +2754,20 @@ main,
   padding: 5px 11px;
 }
 
-.tool-mark {
+.tool-badge {
   position: relative;
-  font-size: clamp(3.4rem, 9vw, 6rem);
-  letter-spacing: -0.05em;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.tool-badge .tool-icon {
+  height: 56px;
+  max-width: 70px;
 }
 
 .tool-frame-count {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { toolkit, projects } from '../data/projects.js'
+import ToolIcon from './ToolIcon.jsx'
 
 export default function ToolDialog({ index, onClose, onPrev, onNext }) {
   const tool = toolkit[index]
@@ -120,7 +121,9 @@ export default function ToolDialog({ index, onClose, onPrev, onNext }) {
               <div className="visual-frame">
                 <div className="tool-frame">
                   <span className="tool-frame-area">{tool.areaLabel}</span>
-                  <span className="tool-mark display">{tool.mark}</span>
+                  <span className="tool-badge">
+                    <ToolIcon name={tool.name} />
+                  </span>
                   <span className="tool-frame-count">
                     {used.length > 0 ? `${used.length} case ${used.length > 1 ? 'files' : 'file'}` : 'Core skill'}
                   </span>

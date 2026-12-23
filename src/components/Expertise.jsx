@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { expertiseAreas, toolkit } from '../data/projects.js'
 import ToolDialog from './ToolDialog.jsx'
+import ToolIcon from './ToolIcon.jsx'
 
 const cards = [
   ...expertiseAreas.map((area) => ({ ...area, kind: 'tools' })),
@@ -183,6 +184,7 @@ export default function Expertise() {
                           onClick={(e) => open(tool, e)}
                           aria-haspopup="dialog"
                         >
+                          <ToolIcon name={tool} />
                           {tool}
                           <span className="chip-arrow" aria-hidden="true">
                             ↗
