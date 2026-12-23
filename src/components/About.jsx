@@ -1,31 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-
-const lines = [
-  'I am Mahalakshmi K — a multidisciplinary professional working across data analytics, AI and RPA automation, and UI/UX and creative design.',
-  'My base is computer science. I hold a B.Sc. in Computer Science and a PGDCA, and I added focused training in UI/UX and graphic design.',
-  'My role at Catnip Infotech is AI Developer, and I work at the client place. In my first 3 months I also handled project coordination: I prepared project documents, gathered client requirements and coordinated with developers. After that I moved fully into AI development, where I work now.',
-  'I am working toward data analytics roles. I clean data with Python and Pandas, query with SQL and PostgreSQL, and build dashboards in Power BI.',
-  'I like problems that need both logic and design.',
-]
+import { useEffect, useRef, useState } from 'react'
 
 export default function About() {
-  const termRef = useRef(null)
+  const bentoRef = useRef(null)
   const [inView, setInView] = useState(false)
-  const [shown, setShown] = useState(0)
 
-  const starts = useMemo(() => {
-    let s = 0
-    return lines.map((l) => {
-      const v = s
-      s += l.length
-      return v
-    })
-  }, [])
-  const total = useMemo(() => lines.reduce((n, l) => n + l.length, 0), [])
-
-  // Type when the terminal is in view. Clear and replay each time it comes back.
   useEffect(() => {
-    const el = termRef.current
+    const el = bentoRef.current
     if (!el) return
     if (!('IntersectionObserver' in window)) {
       setInView(true)
@@ -34,44 +14,14 @@ export default function About() {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setShown(0)
-            setInView(true)
-          } else {
-            setInView(false)
-            setShown(0)
-          }
+          if (e.isIntersecting) setInView(true)
         })
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
-
-  useEffect(() => {
-    if (!inView) return
-    const reduce =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      setShown(total)
-      return
-    }
-    let n = 0
-    const id = setInterval(() => {
-      n = Math.min(total, n + 1)
-      setShown(n)
-      if (n >= total) clearInterval(id)
-    }, 20)
-    return () => clearInterval(id)
-  }, [inView, total])
-
-  const typing = inView && shown < total
-  let curLine = -1
-  if (typing) {
-    curLine = lines.findIndex((l, i) => shown - starts[i] < l.length)
-    if (curLine === -1) curLine = lines.length - 1
-  }
 
   return (
     <section className="section about" id="about">
@@ -91,37 +41,28 @@ export default function About() {
           </ul>
         </div>
 
-        <div className="terminal" ref={termRef} data-reveal="up">
-          <div className="terminal-bar">
-            <span className="terminal-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="terminal-file">about_mahalakshmi.txt</span>
+        <div
+          ref={bentoRef}
+          className={`about-bento ${inView ? 'is-in' : ''}`}
+          aria-label="About Mahalakshmi K"
+        >
+          <div className="bento-cell bento-wide" style={{ '--i': 0 }}>
+            <span className="bento-k">Role</span>
+            <span className="bento-v">AI Developer at Catnip Infotech (client place)</span>
           </div>
-          <div className="terminal-body" aria-label="About Mahalakshmi K">
-            {lines.map((line, i) => {
-              const visible = Math.max(0, Math.min(line.length, shown - starts[i]))
-              return (
-                <p key={i} className="terminal-line">
-                  <span className="prompt" aria-hidden="true">
-                    ›
-                  </span>
-                  <span className="tl-text">{line.slice(0, visible)}</span>
-                  {typing && i === curLine && <span className="caret" aria-hidden="true" />}
-                  <span className="tl-rest" aria-hidden="true">
-                    {line.slice(visible)}
-                  </span>
-                </p>
-              )
-            })}
-            <p className="terminal-line terminal-tail">
-              <span className="prompt" aria-hidden="true">
-                ›
-              </span>
-              {inView && !typing && <span className="caret" aria-hidden="true" />}
-            </p>
+          <div className="bento-cell" style={{ '--i': 1 }}>
+            <span className="bento-k">Focus</span>
+            <span className="bento-v">Data Analytics, AI & RPA, UI/UX</span>
+          </div>
+          <div className="bento-cell" style={{ '--i': 2 }}>
+            <span className="bento-k">Degree</span>
+            <span className="bento-v">B.Sc. CS, PGDCA</span>
+          </div>
+          <div className="bento-cell bento-wide" style={{ '--i': 3 }}>
+            <span className="bento-k">Now</span>
+            <span className="bento-v">
+              Building automation flows and dashboards. Open to Data Analytics roles.
+            </span>
           </div>
         </div>
       </div>
