@@ -11,7 +11,8 @@ const cards = [
     title: 'Project Coordination',
     tone: 'green',
     text: 'My role is AI Developer, and I work at the client place. In my first 3 months I also handled project coordination: project documents, client calls, requirements and work with the developers.',
-    skills: ['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination', 'Word', 'PDF', 'PowerPoint'],
+    skills: ['Project documents', 'Client communication', 'Requirement gathering', 'Developer coordination'],
+    tools: ['Word', 'PDF', 'PowerPoint'],
     graphic: 'nodes',
     kind: 'skills',
   },
@@ -242,7 +243,7 @@ export default function Expertise() {
               <div className="expertise-main">
                 <h3 className="display expertise-title">{card.title}</h3>
                 <p className="expertise-text">{card.text}</p>
-                {card.kind === 'tools' ? (
+                {card.tools && card.tools.length > 0 && (
                   <ul className="tool-tiles">
                     {card.tools.map((tool, ti) => (
                       <li key={tool} style={{ '--chip-i': ti }}>
@@ -260,15 +261,12 @@ export default function Expertise() {
                       </li>
                     ))}
                   </ul>
-                ) : (
+                )}
+                {card.skills && card.skills.length > 0 && (
                   <ul className="chip-row" aria-label="Coordination skills">
                     {card.skills.map((skill, i) => (
                       <li key={skill} className="chip chip-skill" style={{ '--chip-i': i }}>
-                        {['Word', 'PDF', 'PowerPoint'].includes(skill) ? (
-                          <ToolIcon name={skill} />
-                        ) : (
-                          <SkillIcon name={skill} />
-                        )}
+                        <SkillIcon name={skill} />
                         {skill}
                       </li>
                     ))}

@@ -446,6 +446,51 @@ export const toolkit = [
     ],
     projects: ['surabhi-makeover'],
   },
+  {
+    num: '16',
+    name: 'Word',
+    mark: 'W',
+    area: 'coordination',
+    areaLabel: 'Project Coordination',
+    tone: 'green',
+    intro: 'I use Word to write project documents, reports and client notes.',
+    what: [
+      'Write project documents and meeting notes.',
+      'Prepare reports and requirement documents.',
+      'Share clean, formatted files with clients and developers.',
+    ],
+    projects: [],
+  },
+  {
+    num: '17',
+    name: 'PDF',
+    mark: 'PDF',
+    area: 'coordination',
+    areaLabel: 'Project Coordination',
+    tone: 'green',
+    intro: 'I use PDF to share final documents that keep their layout.',
+    what: [
+      'Share final documents with a fixed layout.',
+      'Send reports and approved files to clients.',
+      'Keep a stable copy of project records.',
+    ],
+    projects: [],
+  },
+  {
+    num: '18',
+    name: 'PowerPoint',
+    mark: 'P',
+    area: 'coordination',
+    areaLabel: 'Project Coordination',
+    tone: 'green',
+    intro: 'I use PowerPoint to present ideas, flows and project updates.',
+    what: [
+      'Present project updates and plans.',
+      'Show flows, screens and process steps.',
+      'Share clear summaries with clients and teams.',
+    ],
+    projects: [],
+  },
 ]
 
 export const experienceList = [
