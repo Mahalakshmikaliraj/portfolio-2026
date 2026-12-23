@@ -1,5 +1,18 @@
 // Project data. Descriptions are DRAFTS written from the brief — edit freely.
 // Set roleConfirm to false once you have checked the role for that project.
+import two99Cover from '../assets/two99/01-cover.webp'
+import two99Sketch from '../assets/two99/02-logo-sketch.webp'
+import two99LogoSystem from '../assets/two99/03-logo-system.webp'
+import two99Palette from '../assets/two99/04-colour-palette.webp'
+import two99Typography from '../assets/two99/05-typography.webp'
+import two99Cards from '../assets/two99/06-business-cards.webp'
+import two99Stationery from '../assets/two99/07-stationery.webp'
+import two99Bottles from '../assets/two99/08-bottles.webp'
+import two99Website from '../assets/two99/09-website.webp'
+import two99AppIcon from '../assets/two99/10-app-icon.webp'
+import two99Billboard from '../assets/two99/11-billboard.webp'
+import two99Metro from '../assets/two99/12-metro-ads.webp'
+
 export const projects = [
   {
     id: 'bgv-billing-validation',
@@ -71,12 +84,75 @@ export const projects = [
     featured: true,
     link: 'https://www.behance.net/gallery/260359135/TWO99-Brand-Redesign',
     linkLabel: 'View the full project on Behance',
+    galleryAllLabel: 'See all 29 images on Behance',
     tools: ['Figma', 'Adobe Illustrator', 'Photoshop'],
     role: 'Design project — role title to confirm',
     roleConfirm: true,
     summary:
       'A rebranding project for Two99. It covers the visual identity direction: logo use, colour, typography and the brand assets that keep the look consistent across touchpoints. The full case study is on Behance.',
-    visual: 'poster',
+    visual: 'gallery',
+    gallery: [
+      {
+        src: two99Cover,
+        caption: 'Brand cover',
+        alt: 'TWO99 visual identity cover with the logo and a hand pointing at it.',
+      },
+      {
+        src: two99Sketch,
+        caption: 'Logo sketch',
+        alt: 'Pencil sketch of the two99 logo on grid paper.',
+      },
+      {
+        src: two99LogoSystem,
+        caption: 'Logo system',
+        alt: 'two99 logo system on black with white and cyan tiles.',
+      },
+      {
+        src: two99Palette,
+        caption: 'Colour palette',
+        alt: 'TWO99 colour palette with blue, cyan and dark tones.',
+      },
+      {
+        src: two99Typography,
+        caption: 'Typography',
+        alt: 'TWO99 typography with Montserrat and Ascent Pro.',
+      },
+      {
+        src: two99Cards,
+        caption: 'Business cards',
+        alt: 'Black TWO99 business cards with the cyan logo.',
+      },
+      {
+        src: two99Stationery,
+        caption: 'Stationery',
+        alt: 'TWO99 stationery set with folder, cards and pen.',
+      },
+      {
+        src: two99Bottles,
+        caption: 'Merchandise',
+        alt: 'TWO99 branded bottles in white, black and blue.',
+      },
+      {
+        src: two99Website,
+        caption: 'Website',
+        alt: 'TWO99 website shown on a laptop screen.',
+      },
+      {
+        src: two99AppIcon,
+        caption: 'App icon',
+        alt: 'TWO99 app icon on a phone screen.',
+      },
+      {
+        src: two99Billboard,
+        caption: 'Bus stop billboard',
+        alt: 'TWO99 bus stop billboard with the line The Future of Digital Growth.',
+      },
+      {
+        src: two99Metro,
+        caption: 'Metro station ads',
+        alt: 'TWO99 posters at a metro station.',
+      },
+    ],
     mark: '299',
   },
   {

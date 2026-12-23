@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { projects } from '../data/projects.js'
 import BgvConsole from './BgvConsole.jsx'
@@ -43,6 +43,133 @@ function PosterVisual({ mark }) {
   )
 }
 
+function GalleryVisual({ project: p }) {
+  const images = p.gallery
+  const [index, setIndex] = useState(0)
+  const trackRef = useRef(null)
+  const rafRef = useRef(0)
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
+
+  const trackIndex = () => {
+    const track = trackRef.current
+    if (!track) return
+    const base = track.getBoundingClientRect().left
+    let best = 0
+    let bestDist = Infinity
+    Array.from(track.children).forEach((child, i) => {
+      const dist = Math.abs(child.getBoundingClientRect().left - base)
+      if (dist < bestDist) {
+        bestDist = dist
+        best = i
+      }
+    })
+    setIndex(best)
+  }
+
+  const onScroll = () => {
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(trackIndex)
+  }
+
+  const goTo = (i) => {
+    const track = trackRef.current
+    if (!track) return
+    const target = Math.max(0, Math.min(images.length - 1, i))
+    const slide = track.children[target]
+    if (!slide) return
+    const left = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
+    setIndex(target)
+  }
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      goTo(index - 1)
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      goTo(index + 1)
+    }
+  }
+
+  return (
+    <div className="gallery">
+      <div className="gallery-viewport">
+        <div
+          className="gallery-track"
+          ref={trackRef}
+          onScroll={onScroll}
+          onKeyDown={onKeyDown}
+          tabIndex={0}
+          role="region"
+          aria-label={`${p.title} images. Swipe or use the arrows to move between images.`}
+        >
+          {images.map((img, i) => (
+            <figure className="gallery-slide" key={img.src}>
+              <img
+                src={img.src}
+                alt={img.alt}
+                width="1280"
+                height="720"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="gallery-arrow gallery-prev"
+          onClick={() => goTo(index - 1)}
+          disabled={index === 0}
+          aria-label="Previous image"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          className="gallery-arrow gallery-next"
+          onClick={() => goTo(index + 1)}
+          disabled={index === images.length - 1}
+          aria-label="Next image"
+        >
+          →
+        </button>
+      </div>
+
+      <div className="gallery-foot">
+        <span className="gallery-caption">{images[index].caption}</span>
+        <span className="gallery-counter" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+        </span>
+      </div>
+
+      <div className="gallery-dots" role="group" aria-label="Choose an image">
+        {images.map((img, i) => (
+          <button
+            key={img.src}
+            type="button"
+            className={`gallery-dot${i === index ? ' is-active' : ''}`}
+            aria-label={`Image ${i + 1} of ${images.length}: ${img.caption}`}
+            aria-current={i === index ? 'true' : undefined}
+            onClick={() => goTo(i)}
+          />
+        ))}
+      </div>
+
+      {p.link && (
+        <a className="gallery-all" href={p.link} target="_blank" rel="noreferrer">
+          {p.galleryAllLabel || 'See all images on Behance'}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      )}
+    </div>
+  )
+}
+
 const notes = {
   flow: 'Process placeholder — replace with a real project image.',
   console:
@@ -50,6 +177,7 @@ const notes = {
   'console-compact':
     'Sample visual — dashboard redrawn from the real tool. All names and numbers are fake, not client data.',
   poster: 'Poster placeholder — replace with real project artwork.',
+  gallery: 'Selected images from the full TWO99 brand project.',
 }
 
 export default function CaseFile({ project: p, index, onClose, onPrev, onNext }) {
@@ -171,6 +299,7 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
                 {p.visual === 'console' && <BgvConsole variant="full" />}
                 {p.visual === 'console-compact' && <BgvConsole variant="compact" />}
                 {p.visual === 'poster' && <PosterVisual mark={p.mark} />}
+                {p.visual === 'gallery' && p.gallery && <GalleryVisual project={p} />}
               </div>
               <p className="visual-note">{notes[p.visual]}</p>
             </div>
