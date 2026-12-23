@@ -56,7 +56,7 @@ export default function App() {
         force={1}
         swirl={3}
         trail={1}
-        clickSplash
+        clickSplash={false}
         colorSpeed={1}
         intensity={1}
         momentum={1}
