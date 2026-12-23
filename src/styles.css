@@ -2963,7 +2963,9 @@ button.tool-tile:focus-visible {
 .chip-skill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  padding: 8px 13px;
+  font-size: 0.76rem;
   background: var(--surface-2);
   background: color-mix(in srgb, var(--tone) 24%, var(--surface));
   border-color: var(--tone);
@@ -2971,8 +2973,8 @@ button.tool-tile:focus-visible {
 }
 
 .chip-skill svg {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   flex: none;
   display: block;
   color: color-mix(in srgb, var(--tone) 70%, var(--ink));
