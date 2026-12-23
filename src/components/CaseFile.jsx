@@ -177,7 +177,7 @@ const notes = {
   'console-compact':
     'Sample visual — dashboard redrawn from the real tool. All names and numbers are fake, not client data.',
   poster: 'Poster placeholder — replace with real project artwork.',
-  gallery: 'Selected images from the full TWO99 brand project.',
+  gallery: 'Selected images from the full project.',
 }
 
 export default function CaseFile({ project: p, index, onClose, onPrev, onNext }) {
@@ -300,7 +300,6 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
                 {p.visual === 'poster' && <PosterVisual mark={p.mark} />}
                 {p.visual === 'gallery' && p.gallery && <GalleryVisual project={p} />}
               </div>
-              <p className="visual-note">{notes[p.visual]}</p>
             </div>
           </div>
         </div>
