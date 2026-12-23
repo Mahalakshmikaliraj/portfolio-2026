@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { projects } from '../data/projects.js'
 import CaseFile from './CaseFile.jsx'
+import SpotlightCard from './SpotlightCard.jsx'
 
 export default function Projects() {
   const [active, setActive] = useState(null)
@@ -36,19 +37,30 @@ export default function Projects() {
         <ol className="case-list">
           {projects.map((p, i) => (
             <li key={p.id} className={`case-item tone-${p.tone}`} data-reveal="up">
-              <button type="button" className="case-row" onClick={(e) => open(i, e)} aria-haspopup="dialog">
-                <span className="case-num display">{p.num}</span>
-                <span className="case-title">{p.title}</span>
-                <span className="case-meta">
-                  <span className="case-cat">{p.catLabel}</span>
-                  <span className="case-arrow" aria-hidden="true">
-                    ↗
+              <SpotlightCard
+                className="case-spot"
+                spotlightColor="#6b87ff"
+                intensity={0.3}
+                spotlightSize={340}
+                softness={0.8}
+                borderGlow={0.45}
+                proximity={60}
+                theme="dark"
+              >
+                <button type="button" className="case-row" onClick={(e) => open(i, e)} aria-haspopup="dialog">
+                  <span className="case-num display">{p.num}</span>
+                  <span className="case-title">{p.title}</span>
+                  <span className="case-meta">
+                    <span className="case-cat">{p.catLabel}</span>
+                    <span className="case-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </span>
-                </span>
-                <span className="case-peek" aria-hidden="true">
-                  {p.mark}
-                </span>
-              </button>
+                  <span className="case-peek" aria-hidden="true">
+                    {p.mark}
+                  </span>
+                </button>
+              </SpotlightCard>
             </li>
           ))}
         </ol>

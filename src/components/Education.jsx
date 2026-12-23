@@ -1,4 +1,6 @@
+import { useRef, useState } from 'react'
 import { educationList, certificationList } from '../data/projects.js'
+import CardSwap, { Card } from './CardSwap.jsx'
 
 function CapIcon() {
   return (
@@ -55,28 +57,10 @@ function SealIcon() {
   )
 }
 
-function CertCard({ item, i }) {
-  return (
-    <div className="cert-card" data-reveal="up" style={{ '--cert-i': i }}>
-      <div className="cert-inner">
-        <span className="cert-seal" aria-hidden="true">
-          <SealIcon />
-        </span>
-        <span className="cert-label">
-          <span className="cert-dot" aria-hidden="true" />
-          {item.label}
-        </span>
-        <span className="cert-name display">{item.name}</span>
-        <span className="cert-foot">
-          <span className="cert-line" aria-hidden="true" />
-          <span className="cert-stamp">Certified</span>
-        </span>
-      </div>
-    </div>
-  )
-}
-
 export default function Education() {
+  const swapRef = useRef(null)
+  const [front, setFront] = useState(0)
+
   return (
     <section className="section education" id="education">
       <div className="section-inner">
@@ -106,10 +90,50 @@ export default function Education() {
                 <TrophyIcon />
               </span>
             </h3>
-            <div className="cert-grid">
-              {certificationList.map((item, i) => (
-                <CertCard key={item.name} item={item} i={i} />
-              ))}
+            <div className="cert-swap" data-reveal="up">
+              <CardSwap
+                ref={swapRef}
+                width={360}
+                height={224}
+                cardDistance={24}
+                verticalDistance={32}
+                depth={80}
+                skewAmount={4}
+                visibleCards={4}
+                autoplay={false}
+                draggable
+                speed={1}
+                bounce={0.3}
+                parallax={0.4}
+                hoverSpread={0.1}
+                dim={0.35}
+                cardRadius={18}
+                theme="light"
+                onChange={(index) => setFront(index)}
+                onCardClick={(index) => {
+                  if (index === front) swapRef.current?.next()
+                }}
+              >
+                {certificationList.map((item, i) => (
+                  <Card key={item.name} customClass="cert-swap-card">
+                    <div className="cert-inner" style={{ '--cert-i': i }}>
+                      <span className="cert-seal" aria-hidden="true">
+                        <SealIcon />
+                      </span>
+                      <span className="cert-label">
+                        <span className="cert-dot" aria-hidden="true" />
+                        {item.label}
+                      </span>
+                      <span className="cert-name display">{item.name}</span>
+                      <span className="cert-foot">
+                        <span className="cert-line" aria-hidden="true" />
+                        <span className="cert-stamp">Certified</span>
+                      </span>
+                    </div>
+                  </Card>
+                ))}
+              </CardSwap>
+              <p className="cert-swap-hint">Tap the front card to move it back.</p>
             </div>
           </div>
         </div>
