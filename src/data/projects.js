@@ -18,6 +18,9 @@ import gaming03 from '../assets/gaming/gaming-03.webp'
 import gaming04 from '../assets/gaming/gaming-04.webp'
 import gaming05 from '../assets/gaming/gaming-05.webp'
 import gaming06 from '../assets/gaming/gaming-06.webp'
+import coffee01 from '../assets/coffee/coffee-01.webp'
+import coffee02 from '../assets/coffee/coffee-02.webp'
+import coffee03 from '../assets/coffee/coffee-03.webp'
 
 export const projects = [
   {
@@ -217,6 +220,30 @@ export const projects = [
       { src: gaming06, caption: 'Screen 6', alt: 'Gaming app screen 6.' },
     ],
     mark: 'GAM',
+  },
+  {
+    id: 'coffee-shop-website',
+    num: '09',
+    title: 'Coffee Shop Website Design',
+    category: 'design',
+    catLabel: 'Design',
+    tone: 'orange',
+    featured: true,
+    link: 'https://coffeshop-phi.vercel.app/',
+    linkLabel: 'View live site',
+    galleryAllLabel: 'View live site',
+    tools: ['UI/UX', 'Figma'],
+    role: 'UI/UX Designer',
+    roleConfirm: false,
+    summary:
+      'UI/UX design for The Daily Drug coffee shop website. It covers the hero, about, values, menu and order flow, designed by me and developed and published by a friend.',
+    visual: 'gallery',
+    gallery: [
+      { src: coffee01, caption: 'Hero', alt: 'Coffee shop website hero section.' },
+      { src: coffee02, caption: 'Values', alt: 'Coffee shop values section.' },
+      { src: coffee03, caption: 'Menu', alt: 'Coffee shop menu section.' },
+    ],
+    mark: 'COF',
   },
 ]
 
