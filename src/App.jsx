@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import Cursor from './components/Cursor.jsx'
+import SplashCursor from './components/SplashCursor.jsx'
 import SiteBackground from './components/SiteBackground.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -49,7 +49,25 @@ export default function App() {
 
   return (
     <>
-      <Cursor />
+      <SplashCursor
+        rainbow={false}
+        colors={['#7c9bff']}
+        size={1}
+        force={1}
+        swirl={3}
+        trail={1}
+        clickSplash
+        colorSpeed={1}
+        intensity={1}
+        momentum={1}
+        shading={1}
+        glow={0}
+        quality="high"
+        intro
+        contained={false}
+        theme={theme}
+        zIndex={100}
+      />
       <SiteBackground />
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <main>

@@ -254,55 +254,6 @@ button {
   transform: translateY(0);
 }
 
-/* ---------- custom cursor ---------- */
-
-.splash-cursor {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 100;
-  display: none;
-}
-
-.cursor-tag {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 101;
-  display: none;
-  pointer-events: none;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--accent-3);
-  color: var(--on-accent-3);
-  white-space: nowrap;
-  opacity: 0;
-  transform-origin: 0 0;
-  transition: opacity 0.18s ease;
-  will-change: transform;
-}
-
-.cursor-tag.is-hover {
-  opacity: 1;
-}
-
-html.splash-on .splash-cursor,
-html.cursor-on .cursor-tag {
-  display: block;
-}
-
-html.cursor-on,
-html.cursor-on * {
-  cursor: none !important;
-}
-
 /* ---------- scroll progress + header ---------- */
 
 .progress {
@@ -3696,8 +3647,4 @@ main,
     animation: none;
   }
 
-  .cursor,
-  .cursor-tag {
-    display: none !important;
-  }
 }
