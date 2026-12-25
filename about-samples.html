@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About samples</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f3ef;
+        --ink: #101114;
+        --muted: #5b5f68;
+        --surface: #ffffff;
+        --surface-2: #f7f6f2;
+        --line: rgba(16, 17, 20, 0.12);
+        --line-strong: rgba(16, 17, 20, 0.24);
+        --cobalt: #1f3bff;
+        --orange: #ff5c28;
+        --lilac: #c9b8ff;
+        --green: #8fdcb9;
+        --shadow: 0 10px 30px rgba(16, 17, 20, 0.08);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 22px 16px 48px;
+        font-family: 'Geist', 'Segoe UI', system-ui, sans-serif;
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(31, 59, 255, 0.12) 1.2px, transparent 1.3px);
+        background-size: 14px 14px;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+      .top .eyebrow {
+        display: inline-block;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-weight: 500; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--cobalt); background: rgba(31, 59, 255, 0.1); border-radius: 999px; padding: 5px 11px;
+      }
+      .top h1 { margin: 10px 0 6px; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.15; }
+      .top p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+      .sample-head { display: block; margin-bottom: 10px; }
+      .tag {
+        display: inline-block; margin-bottom: 6px;
+        font-family: 'Geist Mono', ui-monospace, monospace;
+        font-weight: 600; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+        background: var(--ink); color: #f7f6f2; border-radius: 999px; padding: 5px 10px;
+      }
+      .sample-head h2 { margin: 0; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.02em; }
+      .sample > p { margin: 0 0 12px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+      .panel {
+        position: relative; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 22px; padding: 20px 20px 22px; box-shadow: var(--shadow); overflow: hidden;
+      }
+      .panel .num {
+        display: inline-block; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500;
+        font-size: 0.72rem; background: var(--cobalt); color: #fff; border-radius: 8px; padding: 3px 9px;
+      }
+      .panel h3 { margin: 14px 0 4px; font-size: 1.22rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+      .panel .text { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+      .bio p { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.6; color: var(--ink); }
+      .bio p:last-child { margin-bottom: 0; }
+      .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .facts li {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
+      }
+      .facts .label { font-size: 0.78rem; color: var(--muted); }
+      .facts .value { font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 600; font-size: 0.8rem; color: var(--ink); text-align: right; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+      .stat {
+        border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2);
+        padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px;
+      }
+      .stat .n { font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--cobalt); }
+      .stat .l { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+      .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .bento .cell {
+        border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2);
+        padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 84px;
+      }
+      .bento .cell .k { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+      .bento .cell .v { font-size: 0.86rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+      .bento .cell.wide { grid-column: 1 / -1; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .tag-chip {
+        font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 500;
+        padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+      }
+      .minimal h3 { font-size: 1.4rem; line-height: 1.25; margin: 14px 0 10px; letter-spacing: -0.03em; }
+      .minimal .lead { font-size: 1rem; line-height: 1.55; color: var(--ink); margin: 0 0 12px; }
+      .minimal .small { font-size: 0.86rem; color: var(--muted); line-height: 1.6; margin: 0; }
+      .note { margin: 12px 2px 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+      .note b { color: var(--ink); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <span class="eyebrow">About — samples</span>
+        <h1>Pick one style for About</h1>
+        <p>
+          Ippo irukka terminal typing ku pathila 4 styles. Read-only sample. Edhu pidichirukku nu sollunga.
+        </p>
+      </div>
+
+      <!-- Sample A -->
+      <section class="sample">
+        <div class="sample-head"><span class="tag">Sample A</span><h2>Two-column: bio left, quick facts right</h2></div>
+        <p>Bio paragraphs left la, right la facts card. Phone la stack aagum.</p>
+        <article class="panel">
+          <span class="num">01</span>
+          <h3>About</h3>
+          <div class="bio">
+            <p>I am Mahalakshmi K — a multidisciplinary professional working across data analytics, AI and RPA automation, and UI/UX and creative design.</p>
+            <p>My base is computer science. I hold a B.Sc. in Computer Science and a PGDCA, and I added focused training in UI/UX and graphic design.</p>
+            <p>My role at Catnip Infotech is AI Developer. In my first 3 months I also handled project coordination; after that I moved fully into AI development.</p>
+          </div>
+          <ul class="facts" style="margin-top:14px">
+            <li><span class="label">Role</span><span class="value">AI Developer</span></li>
+            <li><span class="label">Company</span><span class="value">Catnip Infotech</span></li>
+            <li><span class="label">Status</span><span class="value">Open to Data Analytics</span></li>
+            <li><span class="label">Case files</span><span class="value">07</span></li>
+            <li><span class="label">Tools</span><span class="value">15</span></li>
+            <li><span class="label">Certificates</span><span class="value">04</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Sample B -->
+      <section class="sample">
+        <div class="sample-head"><span class="tag">Sample B</span><h2>Stats + bio</h2></div>
+        <p>Big numbers first, then short bio. Proof ah theriyum.</p>
+        <article class="panel">
+          <span class="num">01</span>
+          <h3>About</h3>
+          <div class="stats">
+            <div class="stat"><span class="n">07</span><span class="l">Case files shipped</span></div>
+            <div class="stat"><span class="n">15</span><span class="l">Tools in toolkit</span></div>
+            <div class="stat"><span class="n">04</span><span class="l">Certificates</span></div>
+            <div class="stat"><span class="n">04</span><span class="l">Expertise areas</span></div>
+          </div>
+          <div class="bio">
+            <p>I am Mahalakshmi K — a multidisciplinary professional across data analytics, AI and RPA automation, and UI/UX and creative design.</p>
+            <p>I clean data with Python and Pandas, query with SQL and PostgreSQL, and build dashboards in Power BI. I like problems that need both logic and design.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sample C -->
+      <section class="sample">
+        <div class="sample-head"><span class="tag">Sample C</span><h2>Bento grid</h2></div>
+        <p>Chinna cards: role, focus, tools, now. Modern, phone la 2 columns.</p>
+        <article class="panel">
+          <span class="num">01</span>
+          <h3>About</h3>
+          <div class="bento">
+            <div class="cell wide">
+              <span class="k">Role</span>
+              <span class="v">AI Developer at Catnip Infotech (client place)</span>
+            </div>
+            <div class="cell">
+              <span class="k">Focus</span>
+              <span class="v">Data Analytics, AI & RPA, UI/UX</span>
+            </div>
+            <div class="cell">
+              <span class="k">Degree</span>
+              <span class="v">B.Sc. CS, PGDCA</span>
+            </div>
+            <div class="cell wide">
+              <span class="k">Now</span>
+              <span class="v">Building automation flows and dashboards. Open to Data Analytics roles.</span>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag-chip">Python</span><span class="tag-chip">SQL</span><span class="tag-chip">Power BI</span>
+            <span class="tag-chip">Figma</span><span class="tag-chip">IBM RPA</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sample D -->
+      <section class="sample">
+        <div class="sample-head"><span class="tag">Sample D</span><h2>Minimal</h2></div>
+        <p>One big sentence, then short lines. Ditch visuals, focus on words.</p>
+        <article class="panel minimal">
+          <span class="num">01</span>
+          <h3>About</h3>
+          <p class="lead">I turn data into insights, ideas into design, and processes into automation.</p>
+          <p class="small">I am Mahalakshmi K, an AI Developer at Catnip Infotech. I work across data analytics, AI and RPA automation, and UI/UX and creative design. My base is computer science; I added focused training in UI/UX and graphic design.</p>
+          <div class="tags">
+            <span class="tag-chip">Analytics</span><span class="tag-chip">Automation</span>
+            <span class="tag-chip">Design</span><span class="tag-chip">Project Coordination</span>
+          </div>
+        </article>
+      </section>
+
+      <p class="note">
+        <b>Note:</b> Ippo irukka terminal typing la 5 lines type aagum. Idhula edhu pidichirukku nu sollunga. 'do' nu sollina mattum build panren.
+      </p>
+    </div>
+  </body>
+</html>
