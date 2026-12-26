@@ -26,14 +26,10 @@ export default function Hero() {
       <MeshCanvas />
       <div className="hero-art hero-art-a" aria-hidden="true">
         <svg viewBox="0 0 400 300">
-          <rect x="20" y="20" width="360" height="260" rx="16" />
           <line x1="20" y1="80" x2="380" y2="80" />
           <circle cx="48" cy="50" r="5" />
           <circle cx="68" cy="50" r="5" />
           <circle cx="88" cy="50" r="5" />
-          <rect x="48" y="110" width="90" height="130" rx="8" />
-          <rect x="158" y="140" width="90" height="100" rx="8" />
-          <rect x="268" y="100" width="90" height="140" rx="8" />
           <line x1="270" y1="200" x2="290" y2="160" />
           <line x1="290" y1="160" x2="305" y2="150" />
           <line x1="305" y1="150" x2="325" y2="120" />
@@ -41,8 +37,6 @@ export default function Hero() {
       </div>
       <div className="hero-art hero-art-b" aria-hidden="true">
         <svg viewBox="0 0 300 300">
-          <rect x="20" y="30" width="140" height="70" rx="12" />
-          <rect x="140" y="170" width="140" height="70" rx="12" />
           <path d="M160 65 H 230 Q 250 65 250 90 V 150 Q 250 170 220 170" />
           <circle cx="85" cy="135" r="8" />
           <path d="M85 143 V 270" />
