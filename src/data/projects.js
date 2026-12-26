@@ -18,6 +18,13 @@ import gaming03 from '../assets/gaming/gaming-03.webp'
 import gaming04 from '../assets/gaming/gaming-04.webp'
 import gaming05 from '../assets/gaming/gaming-05.webp'
 import gaming06 from '../assets/gaming/gaming-06.webp'
+import surabhi01 from '../assets/surabhi/surabhi-01.webp'
+import surabhi02 from '../assets/surabhi/surabhi-02.webp'
+import surabhi03 from '../assets/surabhi/surabhi-03.webp'
+import surabhi04 from '../assets/surabhi/surabhi-04.webp'
+import surabhi05 from '../assets/surabhi/surabhi-05.webp'
+import surabhi06 from '../assets/surabhi/surabhi-06.webp'
+import surabhi07 from '../assets/surabhi/surabhi-07.webp'
 
 export const projects = [
   {
@@ -173,7 +180,16 @@ export const projects = [
     roleConfirm: false,
     summary:
       'Branding work for Surabhi Makeover. It covers the brand look and the design assets used for promotion, made with Adobe Illustrator, Photoshop and Canva.',
-    visual: 'poster',
+    visual: 'gallery',
+    gallery: [
+      { src: surabhi01, caption: 'Makeover look 1', alt: 'Surabhi Makeover design image 1.' },
+      { src: surabhi02, caption: 'Makeover look 2', alt: 'Surabhi Makeover design image 2.' },
+      { src: surabhi03, caption: 'Makeover look 3', alt: 'Surabhi Makeover design image 3.' },
+      { src: surabhi04, caption: 'Makeover look 4', alt: 'Surabhi Makeover design image 4.' },
+      { src: surabhi05, caption: 'Makeover look 5', alt: 'Surabhi Makeover design image 5.' },
+      { src: surabhi06, caption: 'Makeover look 6', alt: 'Surabhi Makeover design image 6.' },
+      { src: surabhi07, caption: 'Makeover look 7', alt: 'Surabhi Makeover design image 7.' },
+    ],
     mark: 'SM',
   },
   {
