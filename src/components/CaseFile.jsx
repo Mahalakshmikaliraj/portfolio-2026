@@ -182,6 +182,9 @@ const notes = {
 
 export default function CaseFile({ project: p, index, onClose, onPrev, onNext }) {
   const closeRef = useRef(null)
+  const casefileRef = useRef(null)
+  const visualRef = useRef(null)
+  const scrolledRef = useRef(false)
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
@@ -226,8 +229,38 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
     }
   }, [onClose, onPrev, onNext])
 
+  useEffect(() => {
+    if (p.visual !== 'gallery') return undefined
+    const container = casefileRef.current
+    if (!container) return undefined
+    scrolledRef.current = false
+    const markScrolled = () => {
+      scrolledRef.current = true
+    }
+    container.addEventListener('scroll', markScrolled, { passive: true })
+    container.addEventListener('wheel', markScrolled, { passive: true })
+    container.addEventListener('touchstart', markScrolled, { passive: true })
+    const timer = window.setTimeout(() => {
+      if (scrolledRef.current) return
+      const reduce =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (visualRef.current) {
+        visualRef.current.scrollIntoView({
+          behavior: reduce ? 'auto' : 'smooth',
+          block: 'start',
+        })
+      }
+    }, 3000)
+    return () => {
+      container.removeEventListener('scroll', markScrolled)
+      container.removeEventListener('wheel', markScrolled)
+      container.removeEventListener('touchstart', markScrolled)
+      window.clearTimeout(timer)
+    }
+  }, [p.visual])
+
   return createPortal(
-    <div className={`casefile tone-${p.tone}`} role="dialog" aria-modal="true" aria-labelledby="casefile-title">
+    <div ref={casefileRef} className={`casefile tone-${p.tone}`} role="dialog" aria-modal="true" aria-labelledby="casefile-title">
       <div className="casefile-inner">
         <div className="casefile-bar">
           <span className="casefile-count">
@@ -245,6 +278,9 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
               {p.title}
             </h2>
             <p className="casefile-summary">{p.summary}</p>
+            {p.visual === 'gallery' && (
+              <p className="casefile-scroll-hint">Images are below — scroll down ↓</p>
+            )}
 
             <div className="casefile-block">
               <h3>Role</h3>
@@ -287,7 +323,7 @@ export default function CaseFile({ project: p, index, onClose, onPrev, onNext })
             </div>
           </div>
 
-          <div className="casefile-visual">
+          <div ref={visualRef} className="casefile-visual">
             <div className="visual-card">
               <div className="visual-card-head">
                 <span>{p.catLabel} visual</span>

@@ -1474,6 +1474,28 @@ button {
   margin-bottom: 8px;
 }
 
+.casefile-scroll-hint {
+  margin: 0 0 20px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: caseHint 1.6s ease-in-out infinite;
+}
+
+@keyframes caseHint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
 .casefile-role {
   font-weight: 500;
   font-size: 0.98rem;
