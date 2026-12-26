@@ -1409,12 +1409,14 @@ button {
 
 .casefile-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4.5vw, 56px);
   padding-top: clamp(26px, 3.6vw, 44px);
   align-items: start;
   animation: caseContent 0.5s ease 0.14s both;
 }
+
+
 
 @keyframes caseContent {
   from {
@@ -1540,8 +1542,7 @@ button {
 }
 
 .casefile-visual {
-  position: sticky;
-  top: 84px;
+  position: static;
 }
 
 .visual-card {
