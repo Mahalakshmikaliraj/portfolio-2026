@@ -162,21 +162,6 @@ export const projects = [
     mark: '299',
   },
   {
-    id: 'juice-brand-website',
-    num: '06',
-    title: 'Juice Brand Website UI/UX Design',
-    category: 'design',
-    catLabel: 'Design',
-    tone: 'orange',
-    tools: ['Figma', 'UI/UX'],
-    role: 'UI/UX Designer Intern — Vinsup Infotech Pvt. Ltd. (to confirm)',
-    roleConfirm: true,
-    summary:
-      'UI/UX design for a juice brand website. It covers page layout, visual style, section ideas and the main screens a visitor moves through, designed in Figma.',
-    visual: 'poster',
-    mark: 'JCE',
-  },
-  {
     id: 'surabhi-makeover',
     num: '07',
     title: 'Surabhi Makeover Branding Project',
@@ -417,7 +402,7 @@ export const toolkit = [
       'Set colour, type and spacing styles.',
       'Hand off clean designs to developers.',
     ],
-    projects: ['two99-rebranding', 'juice-brand-website'],
+    projects: ['two99-rebranding'],
   },
   {
     num: '12',
@@ -432,7 +417,7 @@ export const toolkit = [
       'Turn requirements into clear screens.',
       'Check that screens are easy to read and use.',
     ],
-    projects: ['juice-brand-website'],
+    projects: [],
   },
   {
     num: '13',
